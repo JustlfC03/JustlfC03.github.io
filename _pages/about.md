@@ -116,8 +116,8 @@ redirect_from:
       </div>
     </div>
     <figure class="publication-figure">
-      <a href="https://raw.githubusercontent.com/JasonW375/EXACT/main/assets/fig1_overview.png" target="_blank" rel="noopener noreferrer" aria-label="View the full-size EXACT model overview">
-        <img src="https://raw.githubusercontent.com/JasonW375/EXACT/main/assets/fig1_overview.png" alt="EXACT framework for report-guided pseudo-label generation, anomaly-aware learning, disease diagnosis, anomaly localization, and report generation" width="832" height="654" loading="lazy" decoding="async">
+      <a href="{{ '/images/EXACT.png' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="View the full-size EXACT model overview (opens in a new tab)">
+        <img src="{{ '/images/EXACT.png' | relative_url }}" alt="EXACT framework for report-guided pseudo-label generation, anomaly-aware learning, disease diagnosis, anomaly localization, and report generation" width="832" height="654" loading="lazy" decoding="async">
       </a>
       <figcaption>npj Digit. Med. 2026</figcaption>
     </figure>
@@ -196,7 +196,9 @@ redirect_from:
       </div>
     </div>
     <figure class="publication-figure">
-      <img src="images/AdaMM.png" alt="Illustration for No Modality Left Behind: Adapting to Missing Modalities via Knowledge Distillation for Brain Tumor Segmentation" loading="lazy">
+      <a href="{{ '/images/AdaMM.png' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="View the full-size AdaMM model diagram (opens in a new tab)">
+        <img src="{{ '/images/AdaMM.png' | relative_url }}" alt="Illustration for No Modality Left Behind: Adapting to Missing Modalities via Knowledge Distillation for Brain Tumor Segmentation" loading="lazy">
+      </a>
       <figcaption>MedIA 2026</figcaption>
     </figure>
   </li>
@@ -248,7 +250,9 @@ redirect_from:
       </div>
     </div>
     <figure class="publication-figure">
-      <img src="images/SCKansformer.png" alt="Illustration for SCKansformer: Fine-grained classification of bone marrow cells via Kansformer backbone and hierarchical attention mechanisms" loading="lazy">
+      <a href="{{ '/images/SCKansformer.png' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="View the full-size SCKansformer model diagram (opens in a new tab)">
+        <img src="{{ '/images/SCKansformer.png' | relative_url }}" alt="Illustration for SCKansformer: Fine-grained classification of bone marrow cells via Kansformer backbone and hierarchical attention mechanisms" loading="lazy">
+      </a>
       <figcaption>IEEE JBHI 2025</figcaption>
     </figure>
   </li>
@@ -264,7 +268,9 @@ redirect_from:
       </div>
     </div>
     <figure class="publication-figure">
-      <img src="images/MFDS-DETR.png" alt="Illustration for Accurate leukocyte detection based on deformable-DETR and multi-level feature fusion for aiding diagnosis of blood diseases" loading="lazy">
+      <a href="{{ '/images/MFDS-DETR.png' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="View the full-size MFDS-DETR model diagram (opens in a new tab)">
+        <img src="{{ '/images/MFDS-DETR.png' | relative_url }}" alt="Illustration for Accurate leukocyte detection based on deformable-DETR and multi-level feature fusion for aiding diagnosis of blood diseases" loading="lazy">
+      </a>
       <figcaption>CIBM 2024</figcaption>
     </figure>
   </li>
@@ -338,8 +344,8 @@ redirect_from:
       </div>
     </div>
     <figure class="publication-figure">
-      <a href="images/GLeVE.png" target="_blank" rel="noopener noreferrer" aria-label="View the full-size GLeVE model diagram (opens in a new tab)">
-        <img src="images/GLeVE.png" alt="GLeVE model architecture: lesion query encoding, anatomy-prior proposal and verification, and octree refinement for lesion grounding in 3D CT" width="5488" height="2188" loading="lazy">
+      <a href="{{ '/images/GLeVE.png' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="View the full-size GLeVE model diagram (opens in a new tab)">
+        <img src="{{ '/images/GLeVE.png' | relative_url }}" alt="GLeVE model architecture: lesion query encoding, anatomy-prior proposal and verification, and octree refinement for lesion grounding in 3D CT" width="5488" height="2188" loading="lazy">
       </a>
       <figcaption>MICCAI 2026</figcaption>
     </figure>
@@ -388,7 +394,9 @@ redirect_from:
       </div>
     </div>
     <figure class="publication-figure">
-      <img src="images/MST-KDNet.png" alt="Illustration for Bridging the Gap in Missing Modalities: Leveraging Knowledge Distillation and Style Matching for Brain Tumor Segmentation" loading="lazy">
+      <a href="{{ '/images/MST-KDNet.png' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="View the full-size MST-KDNet model diagram (opens in a new tab)">
+        <img src="{{ '/images/MST-KDNet.png' | relative_url }}" alt="Illustration for Bridging the Gap in Missing Modalities: Leveraging Knowledge Distillation and Style Matching for Brain Tumor Segmentation" loading="lazy">
+      </a>
       <figcaption>MICCAI 2025</figcaption>
     </figure>
   </li>
@@ -428,7 +436,9 @@ redirect_from:
       </div>
     </div>
     <figure class="publication-figure">
-      <img src="images/SCUNet++.png" alt="Illustration for SCUNet++: Swin-UNet and CNN Bottleneck Hybrid Architecture with Multi-Fusion Dense Skip Connection for Pulmonary Embolism CT Image Segmentation" loading="lazy">
+      <a href="{{ '/images/SCUNet++.png' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="View the full-size SCUNet++ model diagram (opens in a new tab)">
+        <img src="{{ '/images/SCUNet++.png' | relative_url }}" alt="Illustration for SCUNet++: Swin-UNet and CNN Bottleneck Hybrid Architecture with Multi-Fusion Dense Skip Connection for Pulmonary Embolism CT Image Segmentation" loading="lazy">
+      </a>
       <figcaption>WACV 2024</figcaption>
     </figure>
   </li>
