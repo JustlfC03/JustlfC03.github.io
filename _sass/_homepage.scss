@@ -767,6 +767,7 @@ html {
       .publication-figure { grid-column: 1; grid-row: 2; width: 200px; max-width: 100%; margin-top: 0; }
       .publication-figure img { height: 96px; }
     }
+    .publication-figure--exact img { height: auto; }
   }
 
   .honors-columns, .achievements-columns {

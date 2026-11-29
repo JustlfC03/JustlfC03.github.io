@@ -105,12 +105,22 @@ redirect_from:
   </div>
   <ol class="publication-list" role="list">
 
-  <li class="publication-item">
+  <li class="publication-item publication-item--illustrated">
     <div class="publication-copy">
       <h3 class="publication-title"><a href="https://arxiv.org/abs/2604.24146">EXACT: an explainable anomaly-aware vision foundation model for analysis of 3D chest CT</a>.</h3>
       <p class="publication-authors">Xuguang Bai<sup>✝</sup>, Mingxuan Liu<sup>✝, *</sup>, Tongxi Song<sup>✝</sup>, <span style="color:#b02418; font-weight:bold;">Yifei Chen<sup>✝</sup></span>, Hongjia Yang, Kasidit Anmahapong, Zihan Li, Ying Zhou, Qiyuan Tian<sup>*</sup>.</p>
       <div class="publication-meta"><span class="publication-venue">npj Digital Medicine 2026.</span></div>
+      <div class="publication-links">
+        <a class="publication-citations" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=QpOCKMwAAAAJ&amp;citation_for_view=QpOCKMwAAAAJ:9ZlFYXVOiuMC"><span class="show_paper_citations" data="QpOCKMwAAAAJ:9ZlFYXVOiuMC">Citations: 4</span></a>
+        <a class="publication-code" href="https://github.com/JasonW375/EXACT"><img src="{{ '/assets/badges/code-stars-exact.svg' | relative_url }}" data-badge-source="https://img.shields.io/github/stars/JasonW375/EXACT?style=social&amp;label=Code+Stars" alt="Code Stars" height="20" loading="lazy"></a>
+      </div>
     </div>
+    <figure class="publication-figure publication-figure--exact">
+      <a href="https://raw.githubusercontent.com/JasonW375/EXACT/main/assets/fig1_overview.png" target="_blank" rel="noopener noreferrer" aria-label="View the full-size EXACT model overview">
+        <img src="https://raw.githubusercontent.com/JasonW375/EXACT/main/assets/fig1_overview.png" alt="EXACT framework for report-guided pseudo-label generation, anomaly-aware learning, disease diagnosis, anomaly localization, and report generation" width="832" height="654" loading="lazy" decoding="async">
+      </a>
+      <figcaption>npj Digital Medicine 2026</figcaption>
+    </figure>
   </li>
 
   <li class="publication-item">

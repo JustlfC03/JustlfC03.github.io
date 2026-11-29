@@ -14,3 +14,7 @@ previews retain these snapshots.
 The snapshots were retrieved on 2026-11-16. The combined Stars value uses the
 checked-in `_data/github_stars.json` snapshot; other counts come from their
 existing public Shields endpoints.
+
+`code-stars-exact.svg` was added on 2026-11-30 using the same badge artwork.
+Its fallback count of 9 was verified against the GitHub API for
+`JasonW375/EXACT`; the published page refreshes it from the matching Shields endpoint.
