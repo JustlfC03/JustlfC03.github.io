@@ -115,11 +115,11 @@ redirect_from:
         <a class="publication-code" href="https://github.com/JasonW375/EXACT"><img src="{{ '/assets/badges/code-stars-exact.svg' | relative_url }}" data-badge-source="https://img.shields.io/github/stars/JasonW375/EXACT?style=social&amp;label=Code+Stars" alt="Code Stars" height="20" loading="lazy"></a>
       </div>
     </div>
-    <figure class="publication-figure publication-figure--exact">
+    <figure class="publication-figure">
       <a href="https://raw.githubusercontent.com/JasonW375/EXACT/main/assets/fig1_overview.png" target="_blank" rel="noopener noreferrer" aria-label="View the full-size EXACT model overview">
         <img src="https://raw.githubusercontent.com/JasonW375/EXACT/main/assets/fig1_overview.png" alt="EXACT framework for report-guided pseudo-label generation, anomaly-aware learning, disease diagnosis, anomaly localization, and report generation" width="832" height="654" loading="lazy" decoding="async">
       </a>
-      <figcaption>npj Digital Medicine 2026</figcaption>
+      <figcaption>npj Digit. Med. 2026</figcaption>
     </figure>
   </li>
 
