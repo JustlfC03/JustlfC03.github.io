@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "username": "JustlfC03",
-  "updated_at": "2026-11-27T09:23:48Z",
-  "total_stars": 685,
-  "owned_stars": 379,
+  "updated_at": "2026-11-30T09:23:48Z",
+  "total_stars": 686,
+  "owned_stars": 380,
   "contributed_stars": 306,
   "owned_repositories": 19,
   "contributed_repositories": 24,
@@ -152,14 +152,7 @@
       "id": 1472739177,
       "full_name": "JustlfC03/NB-PET",
       "url": "https://github.com/JustlfC03/NB-PET",
-      "stars": 3,
-      "relationship": "owned"
-    },
-    {
-      "id": 1259388368,
-      "full_name": "JustlfC03/OCT",
-      "url": "https://github.com/JustlfC03/OCT",
-      "stars": 3,
+      "stars": 4,
       "relationship": "owned"
     },
     {
@@ -174,6 +167,13 @@
       "full_name": "JustlfC03/SCUNet-plusplus",
       "url": "https://github.com/JustlfC03/SCUNet-plusplus",
       "stars": 86,
+      "relationship": "owned"
+    },
+    {
+      "id": 1259388368,
+      "full_name": "JustlfC03/SDATA-OCT",
+      "url": "https://github.com/JustlfC03/SDATA-OCT",
+      "stars": 3,
       "relationship": "owned"
     },
     {
