@@ -1,3 +1,63 @@
+# Jekyll preview output and caches
 _site/
-push.sh
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+.asset-cache/
+.jekyll-assets-cache/
+
+# Locally installed dependencies
+.bundle/
+/vendor/bundle/
+/vendor/cache/
+node_modules/
+.venv/
+venv/
+
+# Python and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+/coverage/
+/htmlcov/
+/test-results/
+/playwright-report/
+
+# Preview logs and temporary files
+*.log
+*.pid
+*.pid.lock
+.cache/
+/tmp/
+/temp/
+*.tmp
+*.swp
+*.swo
+*~
+
+# Local editor and assistant settings
+.idea/
+.vscode/
+.agents/
+.codex/
+.aws/
+
+# Local environment files (keep shareable examples)
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Operating system metadata
 .DS_Store
+._*
+.AppleDouble/
+Thumbs.db
+Desktop.ini
+
+# Local publishing helper
+push.sh

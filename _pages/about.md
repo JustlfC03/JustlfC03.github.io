@@ -125,7 +125,7 @@ redirect_from:
 
   <li class="publication-item">
     <div class="publication-copy">
-      <h3 class="publication-title"><a href="https://xplorestaging.ieee.org/document/11723151/">Unsupervised CT Metal Artifact Reduction via Consistent Artifact Modeling</a>.</h3>
+      <h3 class="publication-title"><a href="https://doi.org/10.1109/JBHI.2026.3740719">Unsupervised CT Metal Artifact Reduction via Consistent Artifact Modeling</a>.</h3>
       <p class="publication-authors">Enyu Bao<sup>✝</sup>, <span style="color:#b02418; font-weight:bold;">Yifei Chen<sup>✝</sup></span>, Junhao Ye, Xueyan Song, Kasidit Anmahapong, Ziang Wang, Guanyu Zhou, Feiwei Qin<sup>*</sup>, Yaqi Wang, Changmiao Wang, Huiyu Zhou and Qiyuan Tian<sup>*</sup>.</p>
       <div class="publication-meta"><span class="publication-venue">IEEE Journal of Biomedical and Health Informatics 2026.</span></div>
     </div>

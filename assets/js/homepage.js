@@ -345,6 +345,16 @@
         currentTop = top;
       }
     });
+    // A short final section may never reach the header before scrolling stops.
+    var scroller = document.scrollingElement || document.documentElement;
+    var pageHeight = scroller && scroller.scrollHeight;
+    var viewportHeight = window.innerHeight;
+    var scrollTop = window.scrollY;
+    if (sections.length && Number.isFinite(pageHeight) && Number.isFinite(viewportHeight)
+      && Number.isFinite(scrollTop) && pageHeight > viewportHeight && scrollTop > 0
+      && scrollTop + viewportHeight >= pageHeight - 2) {
+      current = sections[sections.length - 1];
+    }
     navLinks.forEach(function (link) {
       if (current && link.hash === "#" + current.id) {
         link.setAttribute("aria-current", "location");
