@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "username": "JustlfC03",
-  "updated_at": "2026-12-04T13:30:02Z",
-  "total_stars": 692,
+  "updated_at": "2026-12-07T09:23:04Z",
+  "total_stars": 690,
   "owned_stars": 382,
-  "contributed_stars": 310,
+  "contributed_stars": 308,
   "owned_repositories": 20,
-  "contributed_repositories": 25,
+  "contributed_repositories": 24,
   "repositories": [
     {
       "id": 984869978,
@@ -257,7 +257,7 @@
       "id": 1092252708,
       "full_name": "wenjing-gg/MedSeg-TTA",
       "url": "https://github.com/wenjing-gg/MedSeg-TTA",
-      "stars": 25,
+      "stars": 26,
       "relationship": "contributed"
     },
     {
@@ -307,13 +307,6 @@
       "full_name": "wuchangw/LINet",
       "url": "https://github.com/wuchangw/LINet",
       "stars": 2,
-      "relationship": "contributed"
-    },
-    {
-      "id": 1197458411,
-      "full_name": "wuchangw/PARIS",
-      "url": "https://github.com/wuchangw/PARIS",
-      "stars": 3,
       "relationship": "contributed"
     },
     {
