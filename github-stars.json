@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "username": "JustlfC03",
-  "updated_at": "2026-12-07T09:23:04Z",
-  "total_stars": 690,
+  "updated_at": "2026-12-09T12:17:50Z",
+  "total_stars": 683,
   "owned_stars": 382,
-  "contributed_stars": 308,
+  "contributed_stars": 301,
   "owned_repositories": 20,
   "contributed_repositories": 24,
   "repositories": [
@@ -247,10 +247,10 @@
       "relationship": "contributed"
     },
     {
-      "id": 1183401656,
+      "id": 1489478773,
       "full_name": "wenjing-gg/APRNet",
       "url": "https://github.com/wenjing-gg/APRNet",
-      "stars": 9,
+      "stars": 1,
       "relationship": "contributed"
     },
     {
@@ -285,7 +285,7 @@
       "id": 1096335573,
       "full_name": "wuchangw/AnyAD",
       "url": "https://github.com/wuchangw/AnyAD",
-      "stars": 20,
+      "stars": 21,
       "relationship": "contributed"
     },
     {
