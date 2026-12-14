@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "username": "JustlfC03",
-  "updated_at": "2026-12-09T12:17:50Z",
-  "total_stars": 683,
+  "updated_at": "2026-12-14T15:13:04Z",
+  "total_stars": 680,
   "owned_stars": 382,
-  "contributed_stars": 301,
+  "contributed_stars": 298,
   "owned_repositories": 20,
-  "contributed_repositories": 24,
+  "contributed_repositories": 23,
   "repositories": [
     {
       "id": 984869978,
@@ -250,7 +250,7 @@
       "id": 1489478773,
       "full_name": "wenjing-gg/APRNet",
       "url": "https://github.com/wenjing-gg/APRNet",
-      "stars": 1,
+      "stars": 2,
       "relationship": "contributed"
     },
     {
@@ -271,7 +271,7 @@
       "id": 1470001556,
       "full_name": "Wu-beining/AlzheimerAgent",
       "url": "https://github.com/Wu-beining/AlzheimerAgent",
-      "stars": 7,
+      "stars": 8,
       "relationship": "contributed"
     },
     {
@@ -293,13 +293,6 @@
       "full_name": "wuchangw/FasterSNN",
       "url": "https://github.com/wuchangw/FasterSNN",
       "stars": 10,
-      "relationship": "contributed"
-    },
-    {
-      "id": 1313416342,
-      "full_name": "wuchangw/LeSA-Net",
-      "url": "https://github.com/wuchangw/LeSA-Net",
-      "stars": 5,
       "relationship": "contributed"
     },
     {
