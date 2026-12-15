@@ -3,7 +3,7 @@ permalink: /
 title: ""
 excerpt: ""
 author_profile: false
-last_modified_at: "2026-11-25"
+last_modified_at: "2026-12-15"
 redirect_from: 
   - /about/
   - /about.html
@@ -42,6 +42,7 @@ redirect_from:
 
 <div class="news-panel" markdown="0">
 <ol class="news-list" id="news-items" aria-labelledby="news">
+  <li class="news-row"><div class="news-date"><time datetime="2026-12-10">2026.12.10</time>:</div><div class="news-body"><span class="news-celebration">🎉🎉</span> <span class="news-update">Our paper has been accepted by <a href="https://www.sciencedirect.com/journal/medical-image-analysis">Medical Image Analysis</a>!</span></div></li>
   <li class="news-row"><div class="news-date"><time datetime="2026-11-25">2026.11.25</time>:</div><div class="news-body"><span class="news-celebration">🎉🎉</span> <span class="news-update">Our paper has been accepted by <a href="https://www.nature.com/npjdigitalmed/">npj Digital Medicine</a>!</span></div></li>
   <li class="news-row"><div class="news-date"><time datetime="2026-10-02">2026.10.02</time>:</div><div class="news-body"><span class="news-celebration">🎉🎉</span> <span class="news-update">Our paper has been accepted by <a href="https://www.embs.org/jbhi/">IEEE Journal of Biomedical and Health Informatics</a>!</span></div></li>
   <li class="news-row"><div class="news-date"><time datetime="2026-09-24">2026.09.24</time>:</div><div class="news-body"><span class="news-celebration">🎉🎉</span> <span class="news-update">Our three papers have been accepted by <a href="https://www3.cs.stonybrook.edu/~bibm2026/">BIBM 2026</a>!</span></div></li>
@@ -681,6 +682,45 @@ redirect_from:
 </section>
 </div>
 
+# 🎙️ Invited Talks
+{: #talks}
+
+<section class="talk-group" markdown="0" aria-labelledby="talk-pet-ct">
+  <h2 id="talk-pet-ct" title="全身PET/CT无标注异常检测与病灶分割方法研究">Annotation-Free Anomaly Detection and Lesion Segmentation in Whole-Body PET/CT</h2>
+  <ol class="activity-list">
+    <li class="activity-row">
+      <time class="activity-date" datetime="2026-12-13">2026.12.13</time>
+      <div class="activity-details talk-with-photos">
+        <div class="talk-venue">
+          <a class="activity-title" href="https://www.imagecomputing.org/isicdm2026/index.html#/">International Symposium on Image Computing and Digital Medicine <span>(ISICDM 2026)</span></a>
+          <div class="talk-forum">Interdisciplinary Innovation in Science, Engineering and Medicine Forum</div>
+          {% include activity-location.html city="Nanchang" country="China" %}
+        </div>
+        <div class="talk-photos">
+          <a href="{{ '/images/talks/isicdm-2026-certificate.webp' | relative_url }}" target="_blank" rel="noopener noreferrer" title="View the full ISICDM 2026 certificate in a new tab">
+            <img src="{{ '/images/talks/isicdm-2026-certificate-thumb.webp' | relative_url }}" width="423" height="600" loading="lazy" decoding="async" alt="Certificate of Honor for Yifei Chen’s invited talk at ISICDM 2026 in Nanchang">
+          </a>
+        </div>
+      </div>
+    </li>
+    <li class="activity-row">
+      <time class="activity-date" datetime="2026-11-02">2026.11.02</time>
+      <div class="activity-details talk-with-photos">
+        <div class="talk-venue">
+          <a class="activity-title" href="https://tscss.kejie.org.cn/meeting/CCSIA2026/">China Conference on Stereology and Image Analysis <span>(CCSIA 2026)</span></a>
+          <div class="talk-forum">Youth Forum</div>
+          {% include activity-location.html city="Fuzhou" country="China" %}
+        </div>
+        <div class="talk-photos">
+          <a href="{{ '/images/talks/ccsia-2026-speaker.webp' | relative_url }}" target="_blank" rel="noopener noreferrer" title="View the full speaker photo in a new tab">
+            <img src="{{ '/images/talks/ccsia-2026-speaker-thumb.webp' | relative_url }}" width="600" height="400" loading="lazy" decoding="async" alt="Yifei Chen speaking at the CCSIA 2026 Youth Forum in Fuzhou">
+          </a>
+        </div>
+      </div>
+    </li>
+  </ol>
+</section>
+
 <span id="-academic-services" class="legacy-anchor" aria-hidden="true"></span>
 
 # 🔖 Academic Services
@@ -716,8 +756,8 @@ redirect_from:
 {: #academic-activities}
 
 <ol class="activity-list" markdown="0" aria-labelledby="academic-activities">
-  <li class="activity-row"><time class="activity-date" datetime="2026-12-11">2026.12.11</time><div class="activity-details"><a class="activity-title" href="https://www.imagecomputing.org/isicdm2026/index.html#/">2026 International Symposium on Image Computing and Digital Medicine</a><a class="activity-location" href="https://www.google.com/maps/search/?api=1&amp;query=Nanchang%2C%20China" target="_blank" rel="noopener noreferrer" aria-label="Nanchang, China — view on Google Maps (opens in a new tab)" title="View Nanchang, China on Google Maps"><svg class="location-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="location-text"><span class="location-city">Nanchang</span><span class="location-country">, China</span></span><svg class="location-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M4 4h8v8"/></svg></a></div></li>
-  <li class="activity-row"><time class="activity-date" datetime="2026-10-30">2026.10.30</time><div class="activity-details"><a class="activity-title" href="https://tscss.kejie.org.cn/meeting/CCSIA2026/">2026 China Conference on Stereology and Image Analysis</a><a class="activity-location" href="https://www.google.com/maps/search/?api=1&amp;query=Fuzhou%2C%20China" target="_blank" rel="noopener noreferrer" aria-label="Fuzhou, China — view on Google Maps (opens in a new tab)" title="View Fuzhou, China on Google Maps"><svg class="location-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="location-text"><span class="location-city">Fuzhou</span><span class="location-country">, China</span></span><svg class="location-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M4 4h8v8"/></svg></a></div></li>
+  <li class="activity-row"><time class="activity-date" datetime="2026-12-11">2026.12.11</time><div class="activity-details"><a class="activity-title" href="https://www.imagecomputing.org/isicdm2026/index.html#/">2026 International Symposium on Image Computing and Digital Medicine</a>{% include activity-location.html city="Nanchang" country="China" %}</div></li>
+  <li class="activity-row"><time class="activity-date" datetime="2026-10-30">2026.10.30</time><div class="activity-details"><a class="activity-title" href="https://tscss.kejie.org.cn/meeting/CCSIA2026/">2026 China Conference on Stereology and Image Analysis</a>{% include activity-location.html city="Fuzhou" country="China" %}</div></li>
   <li class="activity-row"><time class="activity-date" datetime="2026-09-27">2026.09.27</time><div class="activity-details"><a class="activity-title" href="https://conferences.miccai.org/2026/">2026 International Conference on Medical Image Computing and Computer Assisted Intervention</a><a class="activity-location" href="https://www.google.com/maps/search/?api=1&amp;query=Strasbourg%2C%20France" target="_blank" rel="noopener noreferrer" aria-label="Strasbourg, France — view on Google Maps (opens in a new tab)" title="View Strasbourg, France on Google Maps"><svg class="location-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="location-text"><span class="location-city">Strasbourg</span><span class="location-country">, France</span></span><svg class="location-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M4 4h8v8"/></svg></a></div></li>
   <li class="activity-row"><time class="activity-date" datetime="2026-08-22">2026.08.22</time><div class="activity-details"><a class="activity-title" href="https://mp.weixin.qq.com/s/OBbfRCcSeQgZj9V8DghHEA">2026 Magnetic Resonance Brain–Computer Interface Conference</a><a class="activity-location" href="https://www.google.com/maps/search/?api=1&amp;query=Tianjin%2C%20China" target="_blank" rel="noopener noreferrer" aria-label="Tianjin, China — view on Google Maps (opens in a new tab)" title="View Tianjin, China on Google Maps"><svg class="location-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="location-text"><span class="location-city">Tianjin</span><span class="location-country">, China</span></span><svg class="location-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M4 4h8v8"/></svg></a></div></li>
   <li class="activity-row"><time class="activity-date" datetime="2026-07-10">2026.07.10</time><div class="activity-details"><a class="activity-title" href="https://www.mics-ai.com/MICS2026/index.html">2026 Medical Imaging Computing Seminar</a><a class="activity-location" href="https://www.google.com/maps/search/?api=1&amp;query=Beijing%2C%20China" target="_blank" rel="noopener noreferrer" aria-label="Beijing, China — view on Google Maps (opens in a new tab)" title="View Beijing, China on Google Maps"><svg class="location-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="location-text"><span class="location-city">Beijing</span><span class="location-country">, China</span></span><svg class="location-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M4 4h8v8"/></svg></a></div></li>
@@ -729,9 +769,5 @@ redirect_from:
   <li class="activity-row"><time class="activity-date" datetime="2025-06-20">2025.06.20</time><div class="activity-details"><a class="activity-title" href="https://csbme2025.sciconf.cn/?from=csbme">2025 China Biomedical Engineering Conference &amp; Medical Innovation Summit</a><a class="activity-location" href="https://www.google.com/maps/search/?api=1&amp;query=Suzhou%2C%20Jiangsu%2C%20China" target="_blank" rel="noopener noreferrer" aria-label="Suzhou, Jiangsu, China — view on Google Maps (opens in a new tab)" title="View Suzhou, Jiangsu, China on Google Maps"><svg class="location-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="location-text"><span class="location-city">Suzhou, Jiangsu</span><span class="location-country">, China</span></span><svg class="location-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M4 4h8v8"/></svg></a></div></li>
   <li class="activity-row"><time class="activity-date" datetime="2025-02-16">2025.02.16</time><div class="activity-details"><a class="activity-title" href="https://www.ismrm.org/workshops/2025/Diffusion40/">2025 ISMRM Workshop on 40 Years of Diffusion: Past, Present &amp; Future Perspectives</a><a class="activity-location" href="https://www.google.com/maps/search/?api=1&amp;query=Kyoto%2C%20Japan" target="_blank" rel="noopener noreferrer" aria-label="Kyoto, Japan — view on Google Maps (opens in a new tab)" title="View Kyoto, Japan on Google Maps"><svg class="location-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="location-text"><span class="location-city">Kyoto</span><span class="location-country">, Japan</span></span><svg class="location-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M4 4h8v8"/></svg></a></div></li>
 </ol>
-
-<!--
-# 💬 Talks and Presentations
--->
 
 </div>

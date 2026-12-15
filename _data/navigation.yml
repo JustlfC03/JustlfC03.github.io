@@ -11,6 +11,8 @@ main:
     url: "#awards"
   - title: "Funding"
     url: "#funding"
+  - title: "Talks"
+    url: "#talks"
   - title: "Services"
     url: "#academic-services"
   - title: "Activities"

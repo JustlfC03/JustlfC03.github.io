@@ -1132,6 +1132,92 @@ html {
     }
   }
 
+  .talk-group {
+    > h2 {
+      margin: 0;
+      padding: 8px 14px;
+      border-top: 2px solid #365670;
+      border-bottom: 1px solid #dce3e9;
+      background: #f8fafc;
+      color: #28465d;
+      font-family: $homepage-font-family;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+    .activity-list { border-top: 0; padding-block: 0; }
+    .talk-with-photos {
+      grid-template-columns: minmax(0, 1fr) 132px;
+      align-items: center;
+    }
+    .talk-venue {
+      display: grid;
+      min-width: 0;
+      justify-items: start;
+      gap: 3px;
+      color: #52616e;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+    .activity-title {
+      font-weight: 700;
+      text-decoration-color: #c2d0dc;
+      text-underline-offset: 3px;
+      &:hover { text-decoration-color: currentColor; }
+      span { white-space: nowrap; }
+    }
+    .activity-location {
+      justify-self: start;
+      min-height: 24px;
+      padding: 0;
+      gap: 5px;
+      .location-arrow { margin-left: 2px; }
+    }
+    .talk-photos {
+      a {
+        display: block;
+        border: 1px solid #dce3e9;
+        border-radius: 3px;
+        overflow: hidden;
+        cursor: zoom-in;
+        &:hover { border-color: #365670; }
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 2;
+        object-fit: contain;
+        background: #f8fafc;
+      }
+      img, a:hover img { box-shadow: none; }
+    }
+
+    @media (min-width: 601px) {
+      .activity-row {
+        align-items: center;
+        &:first-child:before { top: 50%; }
+        &:last-child:before { bottom: 50%; }
+      }
+      .activity-date:after { top: calc(50% - 2.5px); }
+    }
+    @media (max-width: 600px) {
+      .activity-row {
+        grid-template-columns: minmax(0, 1fr);
+        padding-left: 14px;
+        &:before { left: 2px; }
+      }
+      .activity-date {
+        padding: 8px 0 0;
+        &:after { left: -14px; right: auto; }
+      }
+      .talk-with-photos {
+        grid-template-columns: minmax(0, 1fr) 28%;
+        column-gap: 10px;
+        padding-top: 3px;
+      }
+    }
+  }
+
   .activity-list {
     margin: 0 0 22px;
     padding: 4px 14px;
