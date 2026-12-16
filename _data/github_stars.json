@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
   "username": "JustlfC03",
-  "updated_at": "2026-10-17T05:34:07Z",
-  "total_stars": 631,
-  "owned_stars": 373,
-  "contributed_stars": 258,
-  "owned_repositories": 18,
-  "contributed_repositories": 22,
+  "updated_at": "2026-12-16T12:02:29Z",
+  "total_stars": 680,
+  "owned_stars": 382,
+  "contributed_stars": 298,
+  "owned_repositories": 20,
+  "contributed_repositories": 23,
   "repositories": [
     {
       "id": 984869978,
       "full_name": "baiyou1234/DR-TTA",
       "url": "https://github.com/baiyou1234/DR-TTA",
-      "stars": 3,
+      "stars": 4,
       "relationship": "contributed"
     },
     {
       "id": 1060249120,
       "full_name": "baiyou1234/SmaRT",
       "url": "https://github.com/baiyou1234/SmaRT",
-      "stars": 6,
+      "stars": 7,
       "relationship": "contributed"
     },
     {
@@ -27,6 +27,13 @@
       "full_name": "Guanyu-Zhou/WARPNet",
       "url": "https://github.com/Guanyu-Zhou/WARPNet",
       "stars": 5,
+      "relationship": "contributed"
+    },
+    {
+      "id": 1481541199,
+      "full_name": "hemingduo85-droid/NormCal",
+      "url": "https://github.com/hemingduo85-droid/NormCal",
+      "stars": 3,
       "relationship": "contributed"
     },
     {
@@ -41,6 +48,13 @@
       "full_name": "JSLiam94/CoPath",
       "url": "https://github.com/JSLiam94/CoPath",
       "stars": 16,
+      "relationship": "contributed"
+    },
+    {
+      "id": 1239354684,
+      "full_name": "JSLiam94/GLeVE",
+      "url": "https://github.com/JSLiam94/GLeVE",
+      "stars": 15,
       "relationship": "contributed"
     },
     {
@@ -61,7 +75,7 @@
       "id": 1269166194,
       "full_name": "JustlfC03/AnatoReCT",
       "url": "https://github.com/JustlfC03/AnatoReCT",
-      "stars": 2,
+      "stars": 3,
       "relationship": "owned"
     },
     {
@@ -117,7 +131,7 @@
       "id": 714853378,
       "full_name": "JustlfC03/MFDS-DETR",
       "url": "https://github.com/JustlfC03/MFDS-DETR",
-      "stars": 81,
+      "stars": 82,
       "relationship": "owned"
     },
     {
@@ -142,10 +156,17 @@
       "relationship": "owned"
     },
     {
-      "id": 1259388368,
-      "full_name": "JustlfC03/OCT",
-      "url": "https://github.com/JustlfC03/OCT",
-      "stars": 3,
+      "id": 1472739177,
+      "full_name": "JustlfC03/NB-PET",
+      "url": "https://github.com/JustlfC03/NB-PET",
+      "stars": 4,
+      "relationship": "owned"
+    },
+    {
+      "id": 1482423187,
+      "full_name": "JustlfC03/PrivAC",
+      "url": "https://github.com/JustlfC03/PrivAC",
+      "stars": 2,
       "relationship": "owned"
     },
     {
@@ -159,7 +180,14 @@
       "id": 714259481,
       "full_name": "JustlfC03/SCUNet-plusplus",
       "url": "https://github.com/JustlfC03/SCUNet-plusplus",
-      "stars": 85,
+      "stars": 86,
+      "relationship": "owned"
+    },
+    {
+      "id": 1259388368,
+      "full_name": "JustlfC03/SDATA-OCT",
+      "url": "https://github.com/JustlfC03/SDATA-OCT",
+      "stars": 3,
       "relationship": "owned"
     },
     {
@@ -187,14 +215,14 @@
       "id": 1168551038,
       "full_name": "MaoFuyou/MorVess",
       "url": "https://github.com/MaoFuyou/MorVess",
-      "stars": 6,
+      "stars": 8,
       "relationship": "contributed"
     },
     {
       "id": 1026224765,
       "full_name": "Quanato607/AdaMM",
       "url": "https://github.com/Quanato607/AdaMM",
-      "stars": 33,
+      "stars": 35,
       "relationship": "contributed"
     },
     {
@@ -219,24 +247,31 @@
       "relationship": "contributed"
     },
     {
-      "id": 1183401656,
+      "id": 1489478773,
       "full_name": "wenjing-gg/APRNet",
       "url": "https://github.com/wenjing-gg/APRNet",
-      "stars": 8,
+      "stars": 2,
       "relationship": "contributed"
     },
     {
       "id": 1092252708,
       "full_name": "wenjing-gg/MedSeg-TTA",
       "url": "https://github.com/wenjing-gg/MedSeg-TTA",
-      "stars": 24,
+      "stars": 26,
       "relationship": "contributed"
     },
     {
       "id": 1089647411,
       "full_name": "wonderfulpoet/CAM-Net",
       "url": "https://github.com/wonderfulpoet/CAM-Net",
-      "stars": 3,
+      "stars": 4,
+      "relationship": "contributed"
+    },
+    {
+      "id": 1470001556,
+      "full_name": "Wu-beining/AlzheimerAgent",
+      "url": "https://github.com/Wu-beining/AlzheimerAgent",
+      "stars": 8,
       "relationship": "contributed"
     },
     {
@@ -247,10 +282,10 @@
       "relationship": "contributed"
     },
     {
-      "id": 1164901685,
-      "full_name": "Wu-beining/R2AoP",
-      "url": "https://github.com/Wu-beining/R2AoP",
-      "stars": 2,
+      "id": 1096335573,
+      "full_name": "wuchangw/AnyAD",
+      "url": "https://github.com/wuchangw/AnyAD",
+      "stars": 21,
       "relationship": "contributed"
     },
     {
@@ -261,24 +296,10 @@
       "relationship": "contributed"
     },
     {
-      "id": 1313416342,
-      "full_name": "wuchangw/LeSA-Net",
-      "url": "https://github.com/wuchangw/LeSA-Net",
-      "stars": 5,
-      "relationship": "contributed"
-    },
-    {
       "id": 1372613827,
       "full_name": "wuchangw/LINet",
       "url": "https://github.com/wuchangw/LINet",
       "stars": 2,
-      "relationship": "contributed"
-    },
-    {
-      "id": 1197458411,
-      "full_name": "wuchangw/PARIS",
-      "url": "https://github.com/wuchangw/PARIS",
-      "stars": 3,
       "relationship": "contributed"
     },
     {

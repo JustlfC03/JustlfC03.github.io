@@ -83,10 +83,10 @@ python3 scripts/update_github_stars.py --username JustlfC03
 Both `Get Citation Data` and `Update GitHub Stars` run only on Monday,
 Wednesday and Friday at 09:00 Asia/Shanghai (01:00 UTC). Push events,
 GitHub Pages builds and manual workflow dispatch do not trigger either workflow.
-The Stars workflow publishes `github-stars.json` to the `github-star-stats`
-branch using the workflow's built-in token. The live badge reads that JSON;
-no personal access token is needed or sent to the browser. Local previews use the
-checked-in snapshot. A failed update leaves the last successful total in place.
+The Stars workflow publishes `github-stars.json` to `github-star-stats`.
+The citation workflow publishes `gs_data_shieldsio.json` to `google-scholar-stats`.
+The homepage uses these counts with the local SVG artwork. If a request fails,
+the corresponding badge displays its checked-in value for that page view.
 The schedules take effect after these files reach the default branch on GitHub; repository Actions
 must be enabled and permit the workflow's `contents: write` permission.
 

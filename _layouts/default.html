@@ -29,7 +29,8 @@
     {% else %}
       {% assign scholar_url = 'https://raw.githubusercontent.com/' | append: site.repository | append: '/google-scholar-stats/gs_data.json' %}
     {% endif %}
-    <script src="{{ '/assets/js/homepage.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-scholar-url="{{ scholar_url }}" defer></script>
+    <script src="{{ '/assets/js/homepage.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-scholar-url="{{ scholar_url }}" defer
+      onerror="document.querySelectorAll('[data-profile-src]').forEach(function (image) { image.removeAttribute('data-profile-src'); })"></script>
 
   </body>
 </html>

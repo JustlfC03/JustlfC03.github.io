@@ -363,7 +363,18 @@ html {
     }
     > a:hover { text-decoration: underline; }
   }
-  .profile-stat-badge { display: block; width: auto; max-width: 100%; height: 20px; font-family: $homepage-badge-font-family; font-size: 11px; }
+  .profile-badge-frame, .profile-stat-badge { display: block; transition: none; }
+  html.js & .profile-badge-frame:has(> [data-profile-src]) {
+    border-radius: 3px;
+    // Preserve the original badge background while the count is pending.
+    background: linear-gradient(rgba(#bbb, .1), rgba(#000, .1)) #234e70;
+  }
+  .profile-stat-badge { width: auto; max-width: 100%; height: 20px; font-family: $homepage-badge-font-family; font-size: 11px; }
+  .profile-citations { min-width: 113px; }
+  .profile-github-stars { min-width: 87px; }
+  // Keep the artwork in place, but reveal the number only once per page load.
+  html.js & .profile-citations[data-profile-src] { clip-path: inset(0 37px 0 0); }
+  html.js & .profile-github-stars[data-profile-src] { clip-path: inset(0 31px 0 0); }
   .page__content .profile-links a:hover img { box-shadow: none; }
 
   .academic-content { padding-bottom: 24px; }

@@ -2,127 +2,169 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-// Exercise badge refresh independently of navigation and visitor tracking.
+// Run the homepage's badge code without navigation or visitor tracking.
 const source = fs.readFileSync('assets/js/homepage.js', 'utf8');
 const badgeScript = source.slice(0, source.indexOf('  // Keep the original MapMyVisitors')) + '\n})();';
-const snapshotDate = '2026-10-17T01:00:00Z';
-const valid = {
-  schemaVersion: 1, username: 'JustlfC03', updated_at: '2026-10-18T01:00:00Z',
+const snapshot = '2026-10-17T01:00:00Z';
+const updated = '2026-10-18T01:00:00Z';
+const validStars = {
+  schemaVersion: 1, username: 'JustlfC03', updated_at: updated,
   total_stars: 500, owned_stars: 370, contributed_stars: 130,
 };
-const makeSvg = count => `<svg xmlns="http://www.w3.org/2000/svg" width="90" height="20"><title>Stars &amp; code: ${count}</title><g font-family="Verdana,Geneva,sans-serif"><text x="10" textLength="40">Stars</text><text x="55" textLength="20">${count}</text></g></svg>`;
+const validCitations = {schemaVersion: 1, label: 'citations', message: '1400'};
+const starsFile = 'assets/badges/github-stars.svg';
+const citationsFile = 'assets/badges/citations.svg';
+const artwork = {[starsFile]: fs.readFileSync(starsFile, 'utf8'), [citationsFile]: fs.readFileSync(citationsFile, 'utf8')};
+const svgWidth = svg => Number(svg.match(/<svg\b[^>]*\bwidth="(\d+)"/)[1]);
+const codeSvg = '<svg xmlns="http://www.w3.org/2000/svg"><title>Stars &amp; code: 1.2k</title><g font-family="Verdana"><text x="10" textLength="40">Code Stars</text><text x="55" textLength="20">1.2k</text></g></svg>';
 const decoded = badge => decodeURIComponent(badge.src.split(',').slice(1).join(','));
+const tick = () => new Promise(resolve => setImmediate(resolve));
 
-function image(attributes = {}) {
+function image(attributes, src = 'snapshot.svg') {
   return {
-    src: 'snapshot.svg', alt: 'Original total', title: 'Original details',
-    getAttribute: key => attributes[key],
-    setAttribute: (key, value) => { attributes[key] = value; },
-    attributes,
+    src, alt: 'Original total', title: 'Original details', replacements: [],
+    getAttribute: key => attributes[key] ?? null,
+    hasAttribute: key => key in attributes,
+    setAttribute(key, value) { attributes[key] = value; },
+    removeAttribute(key) { delete attributes[key]; },
+    replaceWith(next) { this.replacements.push(next); },
   };
 }
 
-async function render(data, {
-  hostname = 'justlfc03.github.io', protocol = 'https:', failure = false,
-  badgeFailure = false, badgeStatus = true, svg, ordinary = false, ordinaryStyle = 'social',
+async function render({
+  hostname = 'justlfc03.github.io', protocol = 'https:', stars = validStars, citations = validCitations,
+  failure = false, status = true, decodeFailure = false, late = false, code = codeSvg, style = 'social',
 } = {}) {
-  const badge = image({
-    'data-github-user': 'JustlfC03', 'data-updated-at': snapshotDate,
-    'data-stats-url': 'https://raw.githubusercontent.com/JustlfC03/JustlfC03.github.io/github-star-stats/github-stars.json',
-    'data-badge-source': 'https://img.shields.io/badge/Stars-631-blue',
-  });
-  const other = ordinary ? image({'data-badge-source': 'https://img.shields.io/github/stars/owner/repo?label=Code+Stars&style=' + ordinaryStyle}) : null;
-  const requests = [];
+  const gh = image({'data-profile-src': 'github-stars.json', 'data-github-user': 'JustlfC03', 'data-updated-at': snapshot}, starsFile);
+  const gs = image({'data-profile-src': 'gs_data_shieldsio.json'}, citationsFile);
+  const ordinary = image({'data-badge-source': 'https://img.shields.io/github/stars/owner/repo?style=' + style});
+  const requests = [], timers = new Set();
   const fetch = async url => {
     requests.push(url);
     if (failure) throw new Error('Offline');
-    if (url === badge.attributes['data-stats-url']) return {ok: true, json: async () => data};
-    if (badgeFailure) throw new Error('Badge offline');
-    const count = other && url === other.attributes['data-badge-source'] ? '1.2k' : data.total_stars.toLocaleString('en-US');
-    return {ok: badgeStatus, text: async () => svg === undefined ? makeSvg(count) : svg};
+    if (url === 'github-stars.json') return {ok: status, json: async () => stars};
+    if (url === 'gs_data_shieldsio.json') return {ok: status, json: async () => citations};
+    return {ok: status, text: async () => artwork[url] ?? code};
   };
+  class Image {
+    async decode() { if (decodeFailure) throw new Error('Bad image'); }
+  }
   vm.runInNewContext(badgeScript, {
     document: {
-      currentScript: null, querySelector: () => badge,
-      querySelectorAll: () => other ? [badge, other] : [badge],
+      currentScript: null,
+      querySelectorAll: selector => ({'img[data-profile-src]': [gs, gh], 'img[data-badge-source]': [ordinary]})[selector],
     },
-    window: {fetch, location: {hostname, protocol}}, fetch,
+    window: {fetch, location: {hostname, protocol}}, fetch, Image,
+    setTimeout(callback) { timers.add(callback); return callback; },
+    clearTimeout(callback) { timers.delete(callback); },
   });
-  await new Promise(resolve => setImmediate(resolve));
-  return {badge, other, requests, attributes: badge.attributes};
+  if (requests.length) {
+    for (const badge of [gh, gs]) {
+      assert.ok(badge.hasAttribute('data-profile-src'), 'Snapshot count stays masked while waiting');
+      assert.equal(badge.replacements.length, 0);
+    }
+  }
+  if (late) for (const timeout of timers) timeout();
+  await tick();
+  assert.equal(timers.size, 0);
+  for (const badge of [gh, gs]) {
+    assert.ok(badge.replacements.length <= 1, 'Only one count is ever displayed');
+    if (!badge.replacements.length) assert.ok(!badge.hasAttribute('data-profile-src'), 'Fallback is visible');
+  }
+  return {gh: gh.replacements[0] || gh, gs: gs.replacements[0] || gs, ordinary, requests};
 }
 
-function assertBadgeTypography(badge, count, social = false) {
-  assert.match(badge.src, /^data:image\/svg\+xml;charset=utf-8,/);
+function assertCount(image, label, value) {
+  const svg = artwork[image.src] ?? decoded(image);
+  assert.ok(svg.includes(`aria-label="${label}: ${value}"`));
+  assert.ok(svg.includes(`<title>${label}: ${value}</title>`));
+  const layers = Array.from(svg.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g), m => m[1]);
+  assert.deepEqual(layers, [label, label, label, value, value, value]);
+  assert.match(svg, /font-family="Helvetica Neue, Helvetica, Arial, sans-serif"/);
+}
+
+function assertCodeTypography(badge, bold) {
   const svg = decoded(badge);
   assert.match(svg, /font-family="Helvetica Neue, Helvetica, Arial, sans-serif"/);
-  assert.doesNotMatch(svg, /textLength|Verdana|Georgia/);
+  assert.doesNotMatch(svg, /textLength|Verdana/);
+  assert.match(svg, /Stars &amp; code:/);
   for (const [, attributes, value] of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
-    const expected = social ? '700' : value === count ? '600' : '400';
-    assert.ok(attributes.includes(`font-weight="${expected}"`), `${value}: ${attributes}`);
+    const expected = bold ? '700' : value === '1.2k' ? '600' : '400';
+    assert.ok(attributes.includes(`font-weight="${expected}"`));
     assert.equal((attributes.match(/font-weight=/g) || []).length, 1);
   }
-  assert.ok(svg.includes(`>${count}</text>`));
-  assert.ok(svg.includes('Stars &amp; code:')); // SVG entities survive data-URL encoding.
 }
 
 (async () => {
-  const refreshed = await render(valid);
-  assertBadgeTypography(refreshed.badge, '500');
-  assert.match(refreshed.badge.title, /370 owned \+ 130 contributed/);
-  assert.match(refreshed.badge.alt, /500$/);
-  assert.equal(refreshed.attributes['data-updated-at'], valid.updated_at);
-  assert.equal(refreshed.requests.length, 2); // No parallel request for the stale total.
-  assert.match(refreshed.attributes['data-badge-source'], /Stars-500-/);
-  const lower = await render({...valid, total_stars: 2, owned_stars: 1, contributed_stars: 1});
-  assertBadgeTypography(lower.badge, '2'); // Unstars must be reflected too.
-  const large = await render({...valid, total_stars: 12000, owned_stars: 10000, contributed_stars: 2000});
-  assertBadgeTypography(large.badge, '12,000');
-  assert.match(large.requests[1], /Stars-12%2C000-/);
+  const template = fs.readFileSync('_includes/home-profile.html', 'utf8');
+  assert.equal((template.match(/data-profile-src=/g) || []).length, 2);
+  assert.doesNotMatch(template, /data-badge-source|img\.shields\.io/);
+  assert.match(template, /google-scholar-stats\/gs_data_shieldsio\.json/);
+  assert.match(template, /github-star-stats\/github-stars\.json/);
+  const result = await render();
+  assertCount(result.gh, 'Stars', '500');
+  assertCount(result.gs, 'Citations', '1400');
+  assert.match(result.gh.title, /370 owned \+ 130 contributed/);
+  assert.match(result.gh.alt, /500$/);
+  assert.match(result.gs.alt, /1400$/);
+  assert.deepEqual(result.requests.filter(url => url.endsWith('.json')).sort(), ['github-stars.json', 'gs_data_shieldsio.json']);
+  assert.equal(result.requests.filter(url => url.startsWith('https://img.shields.io/')).length, 1);
 
-  for (const invalid of [
-    null,
-    {...valid, username: 'SomeoneElse'},
-    {...valid, schemaVersion: 2},
-    {...valid, total_stars: 501},
-    {...valid, total_stars: '500'},
-    {...valid, owned_stars: -1, contributed_stars: 501},
-    {...valid, updated_at: '2026-10-16T00:00:00Z'},
-    {...valid, updated_at: 'invalid'},
+  const stars = JSON.parse(fs.readFileSync('_data/github_stars.json', 'utf8'));
+  const message = artwork[citationsFile].match(/aria-label="Citations: (\d+)"/)[1];
+  const unchanged = await render({stars, citations: {...validCitations, message}});
+  assertCount(unchanged.gh, 'Stars', stars.total_stars.toLocaleString('en-US'));
+  assertCount(unchanged.gs, 'Citations', message);
+  const large = await render({
+    stars: {...validStars, total_stars: 12000, owned_stars: 11870},
+    citations: {...validCitations, message: '12345'},
+  });
+  assertCount(large.gh, 'Stars', '12,000');
+  assertCount(large.gs, 'Citations', '12345');
+  assert.ok(svgWidth(decoded(large.gh)) > svgWidth(artwork[starsFile]));
+  assert.ok(svgWidth(decoded(large.gs)) > svgWidth(artwork[citationsFile]));
+  const lower = await render({
+    stars: {...validStars, total_stars: 2, owned_stars: 1, contributed_stars: 1},
+    citations: {...validCitations, message: '0'},
+  });
+  assertCount(lower.gh, 'Stars', '2');
+  assertCount(lower.gs, 'Citations', '0');
+
+  for (const stars of [
+    null, validCitations, {...validStars, schemaVersion: 2}, {...validStars, total_stars: 501},
+    {...validStars, username: 'SomeoneElse'}, {...validStars, total_stars: '500'},
+    {...validStars, updated_at: '2026-10-16T00:00:00Z'}, {...validStars, updated_at: 'invalid'},
+    {...validStars, owned_stars: -1, contributed_stars: 501},
   ]) {
-    const result = await render(invalid);
-    assert.equal(result.badge.src, 'snapshot.svg');
-    assert.equal(result.requests.length, 1);
-    assert.equal(result.attributes['data-updated-at'], snapshotDate);
+    const badges = await render({stars});
+    assert.equal(badges.gh.src, starsFile);
+    assertCount(badges.gs, 'Citations', '1400');
   }
-  for (const options of [
-    {failure: true}, {badgeFailure: true}, {badgeStatus: false},
-    {svg: '<html>Gateway error 502</html>'},
-    {svg: '<svg xmlns="http://www.w3.org/2000/svg"><g font-family="Verdana"><text>repo not found</text></g></svg>'},
-    {svg: '<svg xmlns="http://www.w3.org/2000/svg"><text>500</text></svg>'},
+  for (const citations of [
+    null, validStars, {...validCitations, schemaVersion: 2}, {...validCitations, label: 'stars'},
+    {...validCitations, message: 'N/A'}, {...validCitations, message: '-1'}, {...validCitations, message: '1.5'},
   ]) {
-    const result = await render(valid, options);
-    assert.equal(result.badge.src, 'snapshot.svg');
-    assert.equal(result.badge.alt, 'Original total');
-    assert.equal(result.badge.title, 'Original details');
-    assert.equal(result.attributes['data-updated-at'], snapshotDate);
+    const badges = await render({citations});
+    assert.equal(badges.gs.src, citationsFile);
+    assertCount(badges.gh, 'Stars', '500');
   }
-  const other = await render(valid, {ordinary: true});
-  assertBadgeTypography(other.other, '1.2k', true);
-  assert.equal(other.requests.length, 3);
-  const compactFlat = await render(valid, {ordinary: true, ordinaryStyle: 'flat'});
-  assertBadgeTypography(compactFlat.other, '1.2k');
-  const existingWeight = makeSvg('500').replace(/<text /g, '<text font-weight="900" ');
-  assertBadgeTypography((await render(valid, {svg: existingWeight})).badge, '500');
-  const singleQuotes = makeSvg('500').replace('font-family="Verdana,Geneva,sans-serif"', "font-family='Helvetica Neue,Helvetica,Arial,sans-serif'").replace(/textLength="(\d+)"/g, "textLength='$1'");
-  assertBadgeTypography((await render(valid, {svg: singleQuotes})).badge, '500');
-  for (const hostname of ['localhost', '127.0.0.1', '[::1]']) {
-    const local = await render(valid, {hostname, ordinary: true});
+  for (const options of [{failure: true}, {status: false}, {decodeFailure: true}, {late: true}]) {
+    const {gh, gs} = await render(options);
+    assert.equal(gh.src, starsFile);
+    assert.equal(gs.src, citationsFile);
+    assert.equal(gh.title, 'Original details');
+  }
+  for (const hostname of ['localhost', '127.0.0.1', '[::1]', '']) {
+    const local = await render({hostname, protocol: hostname ? 'http:' : 'file:'});
     assert.equal(local.requests.length, 0);
-    assert.equal(local.badge.src, 'snapshot.svg');
-    assert.equal(local.other.src, 'snapshot.svg');
+    assert.equal(local.gh.src, starsFile);
+    assert.equal(local.gs.src, citationsFile);
   }
-  const file = await render(valid, {hostname: '', protocol: 'file:', ordinary: true});
-  assert.equal(file.requests.length, 0);
-  console.log('Badge typography, refresh, counts, validation, fallback and local-preview checks passed.');
+  assertCodeTypography(result.ordinary, true);
+  assertCodeTypography((await render({style: 'flat'})).ordinary, false);
+  const weighted = codeSvg.replace(/<text /g, '<text font-weight="900" ');
+  assertCodeTypography((await render({code: weighted})).ordinary, true);
+  assertCodeTypography((await render({code: codeSvg.replace(/"/g, "'")})).ordinary, true);
+  assert.equal((await render({code: '<html>502</html>'})).ordinary.src, 'snapshot.svg');
+  console.log('Single badge display, timing, metadata, validation, fallback, local preview and Code Stars checks passed.');
 })().catch(error => { console.error(error); process.exitCode = 1; });

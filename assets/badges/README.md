@@ -5,15 +5,15 @@ labels and counts (with Helvetica, Arial and sans-serif fallbacks). Flat badges
 use regular labels and semibold counts; Code Stars badges retain bold text. They are the local/offline fallback for the homepage and load even
 when JavaScript or Shields is unavailable.
 
-Each homepage image keeps its Shields URL in `data-badge-source`. On the published
-site, `assets/js/homepage.js` refreshes the source SVG, applies the same typography,
-and displays it as an image. The combined GitHub Stars badge continues to use the
-validated aggregate from the existing scheduled statistics workflow. Local
-previews retain these snapshots.
+The two profile badges use these local SVGs as templates. The homepage reads
+the counts from the existing scheduled JSON files and prepares the images
+before displaying the numbers. A failed request or timeout reveals the local
+snapshot for the rest of the page view. Local previews and browsers without
+JavaScript use the same snapshots.
 
-The snapshots were retrieved on 2026-11-16. The combined Stars value uses the
-checked-in `_data/github_stars.json` snapshot; other counts come from their
-existing public Shields endpoints.
+The profile snapshots were refreshed on 2026-12-16 from the statistics branches.
+Publication Code Stars images still use their individual Shields URLs in
+`data-badge-source`. The homepage script retains their original typography.
 
 `code-stars-exact.svg` was added on 2026-11-30 using the same badge artwork.
 Its fallback count of 9 was verified against the GitHub API for

@@ -34,46 +34,93 @@
     }).catch(function () { return false; });
   }
 
-  // The built-in snapshot works without JavaScript. Published pages refresh
-  // from the scheduled public aggregate, without exposing a token to visitors.
-  var starsBadge = document.querySelector(".profile-github-stars");
   var isLocalPreview = /^(localhost|127\.0\.0\.1|\[?::1\]?)$/.test(window.location.hostname)
     || window.location.protocol === "file:";
-  if (starsBadge && window.fetch && !isLocalPreview) {
-    fetch(starsBadge.getAttribute("data-stats-url"), { cache: "no-cache" }).then(function (response) {
-      if (!response.ok) throw new Error("GitHub star data unavailable");
-      return response.json();
-    }).then(function (data) {
-      if (!data || typeof data !== "object") return;
-      var username = starsBadge.getAttribute("data-github-user");
-      var updated = Date.parse(data.updated_at);
-      var snapshotDate = Date.parse(starsBadge.getAttribute("data-updated-at"));
-      if (data.schemaVersion !== 1 || typeof data.username !== "string"
-        || data.username.toLowerCase() !== username.toLowerCase()
-        || ![data.total_stars, data.owned_stars, data.contributed_stars].every(function (count) {
-          return Number.isSafeInteger(count) && count >= 0;
-        }) || data.total_stars !== data.owned_stars + data.contributed_stars
-        || !Number.isFinite(updated) || updated < snapshotDate) return;
-      var count = data.total_stars.toLocaleString("en-US");
-      var badgeUrl = "https://img.shields.io/badge/Stars-" + encodeURIComponent(count)
-        + "-234e70?style=flat&logo=github&logoColor=234e70&labelColor=e4edf4";
-      return refreshBadge(starsBadge, badgeUrl).then(function (refreshed) {
-        if (!refreshed) return;
-        starsBadge.alt = "GitHub stars across owned and contributed public repositories: " + count;
-        starsBadge.title = data.owned_stars.toLocaleString("en-US") + " owned + "
+
+  // Only numbers from the scheduled JSON enter the site's own SVG templates.
+  function renderProfileBadge(svg, label, value) {
+    var title = svg.match(/<title>(Stars|Citations): [\d,]+<\/title>/);
+    if (!title || title[1] !== label || (svg.match(/>[\d,]+<\/text>/g) || []).length !== 3) {
+      throw new Error("Unexpected profile badge template");
+    }
+
+    // Leave the artwork unchanged until the number needs more room.
+    var width = Number(svg.match(/<svg\b[^>]* width="(\d+)"/)[1]);
+    var cell = Number(svg.match(/<rect x="\d+" width="(\d+)"/)[1]);
+    var digits = value.replace(/,/g, "").length;
+    var extra = Math.max(0, 9 + 7 * digits + 3 * (value.length - digits) - cell);
+    if (extra) {
+      // The count and its two shadows use SVG coordinates scaled by 0.1.
+      svg = svg.replace(/width="(\d+)"/g, function (attribute, size) {
+        return Number(size) === width || Number(size) === cell
+          ? 'width="' + (Number(size) + extra) + '"' : attribute;
+      }).replace(/<text x="(\d+)"(?=[^>]*>[\d,]+<\/text>)/g, function (_, x) {
+        return '<text x="' + (Number(x) + 5 * extra) + '"';
+      });
+    }
+    return svg.replace(/(Stars|Citations): [\d,]+/g, label + ": " + value)
+      .replace(/>[\d,]+<\/text>/g, ">" + value + "</text>");
+  }
+
+  function loadProfileBadge(image) {
+    var url = image.getAttribute("data-profile-src");
+    function showSnapshot() { image.removeAttribute("data-profile-src"); }
+    if (isLocalPreview || !window.fetch) return showSnapshot();
+
+    // Keep the count masked until the final image decodes. Once a timeout
+    // reveals the fallback, a late response must never change the number.
+    var timeout = setTimeout(showSnapshot, 3500);
+    Promise.all([
+      fetch(url).then(function (response) {
+        if (!response.ok) throw new Error("Statistics unavailable");
+        return response.json();
+      }),
+      fetch(image.src).then(function (response) {
+        if (!response.ok) throw new Error("Badge template unavailable");
+        return response.text();
+      })
+    ]).then(function (results) {
+      var data = results[0];
+      if (!data || data.schemaVersion !== 1 || !image.hasAttribute("data-profile-src")) return;
+      var user = image.getAttribute("data-github-user");
+      var next = new Image();
+      next.className = image.className;
+      var count;
+      if (user) {
+        var updated = Date.parse(data.updated_at);
+        if (typeof data.username !== "string" || data.username.toLowerCase() !== user.toLowerCase()
+          || !Number.isFinite(updated) || updated < Date.parse(image.getAttribute("data-updated-at"))
+          || ![data.total_stars, data.owned_stars, data.contributed_stars].every(function (n) {
+            return Number.isSafeInteger(n) && n >= 0;
+          }) || data.total_stars !== data.owned_stars + data.contributed_stars) return;
+        count = data.total_stars.toLocaleString("en-US");
+        next.alt = "GitHub stars across owned and contributed public repositories: " + count;
+        next.title = data.owned_stars.toLocaleString("en-US") + " owned + "
           + data.contributed_stars.toLocaleString("en-US")
           + " contributed · Each repository counted once · Updated " + data.updated_at;
-        starsBadge.setAttribute("data-updated-at", data.updated_at);
+      } else {
+        if (data.label !== "citations" || typeof data.message !== "string"
+          || !/^\d+$/.test(data.message) || !Number.isSafeInteger(Number(data.message))) return;
+        count = data.message;
+        next.alt = "Google Scholar citations: " + count;
+      }
+      var svg = renderProfileBadge(results[1], user ? "Stars" : "Citations", count);
+      next.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      return next.decode().then(function () {
+        if (image.hasAttribute("data-profile-src")) image.replaceWith(next);
       });
     }).catch(function () {
-      // Retain the last verified total if the scheduled data is unavailable.
+      // Keep the local badge when either file cannot be loaded or decoded.
+    }).finally(function () {
+      clearTimeout(timeout);
+      showSnapshot();
     });
   }
 
+  document.querySelectorAll("img[data-profile-src]").forEach(loadProfileBadge);
   if (window.fetch && !isLocalPreview) {
     document.querySelectorAll("img[data-badge-source]").forEach(function (image) {
-      // The aggregate above owns this badge, avoiding a competing stale request.
-      if (image !== starsBadge) refreshBadge(image, image.getAttribute("data-badge-source"));
+      refreshBadge(image, image.getAttribute("data-badge-source"));
     });
   }
 
