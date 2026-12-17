@@ -294,7 +294,7 @@ redirect_from:
       <div class="publication-meta"><span class="publication-venue">ICLR 2027.</span></div>
       <div class="publication-links">
         <a class="publication-citations" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=QpOCKMwAAAAJ&amp;citation_for_view=QpOCKMwAAAAJ:GnPB-g6toBAC"><span class="show_paper_citations" data="QpOCKMwAAAAJ:GnPB-g6toBAC">Citations: 0</span></a>
-        <a class="publication-code" href="https://anonymous.4open.science/r/DeepQuest-3066/" title="DeepQuest code on Anonymous GitHub. Star count unavailable."><img src="{{ '/assets/badges/code-stars-deepquest.svg' | relative_url }}" alt="Code Stars unavailable — view DeepQuest code" width="114" height="20" loading="lazy"></a>
+        <a class="publication-code" href="https://github.com/Cj13naa/DeepQuest"><img src="{{ '/assets/badges/code-stars-deepquest.svg' | relative_url }}" data-badge-source="https://img.shields.io/github/stars/Cj13naa/DeepQuest?style=social&amp;label=Code+Stars" alt="Code Stars" height="20" loading="lazy"></a>
       </div>
     </div>
     <figure class="publication-figure">
