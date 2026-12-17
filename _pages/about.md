@@ -3,7 +3,7 @@ permalink: /
 title: ""
 excerpt: ""
 author_profile: false
-last_modified_at: "2026-12-15"
+last_modified_at: "2026-12-17"
 redirect_from: 
   - /about/
   - /about.html
@@ -42,6 +42,7 @@ redirect_from:
 
 <div class="news-panel" markdown="0">
 <ol class="news-list" id="news-items" aria-labelledby="news">
+  <li class="news-row"><div class="news-date"><time datetime="2026-12-17">2026.12.17</time>:</div><div class="news-body"><span class="news-celebration">🎉🎉</span> <span class="news-update">Our paper has been accepted by <a href="https://iclr.cc/Conferences/2027">ICLR 2027</a>!</span></div></li>
   <li class="news-row"><div class="news-date"><time datetime="2026-12-10">2026.12.10</time>:</div><div class="news-body"><span class="news-celebration">🎉🎉</span> <span class="news-update">Our paper has been accepted by <a href="https://www.sciencedirect.com/journal/medical-image-analysis">Medical Image Analysis</a>!</span></div></li>
   <li class="news-row"><div class="news-date"><time datetime="2026-11-25">2026.11.25</time>:</div><div class="news-body"><span class="news-celebration">🎉🎉</span> <span class="news-update">Our paper has been accepted by <a href="https://www.nature.com/npjdigitalmed/">npj Digital Medicine</a>!</span></div></li>
   <li class="news-row"><div class="news-date"><time datetime="2026-10-02">2026.10.02</time>:</div><div class="news-body"><span class="news-celebration">🎉🎉</span> <span class="news-update">Our paper has been accepted by <a href="https://www.embs.org/jbhi/">IEEE Journal of Biomedical and Health Informatics</a>!</span></div></li>
@@ -285,6 +286,20 @@ redirect_from:
     <a class="publication-scholar" href="https://scholar.google.com/citations?user=QpOCKMwAAAAJ&amp;hl=zh-CN">Full list is available on Google Scholar <span aria-hidden="true">↗</span></a>
   </div>
   <ol class="publication-list" role="list">
+
+  <li class="publication-item publication-item--illustrated" id="deepquest">
+    <div class="publication-copy">
+      <h3 class="publication-title"><a href="https://arxiv.org/abs/2611.26343">DeepQuest: From Knowledge Gaps to Scientific Discovery in Alzheimer's Disease</a></h3>
+      <p class="publication-authors">Chunbo Jiang<sup>✝</sup>, <span style="color:#b02418; font-weight:bold;">Yifei Chen<sup>✝, *</sup></span>, Beining Wu, Fuyou Mao, Weihong Chen, Enyu Bao, Mingxuan Liu, Feiwei Qin<sup>*</sup>, Qiyuan Tian<sup>*</sup>.</p>
+      <div class="publication-meta"><span class="publication-venue">ICLR 2027.</span></div>
+    </div>
+    <figure class="publication-figure">
+      <a href="{{ '/images/DeepQuest.png' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="View the full-size DeepQuest model diagram (opens in a new tab)">
+        <img src="{{ '/images/DeepQuest-thumb.png' | relative_url }}" alt="DeepQuest architecture for Alzheimer's disease research: hypothesis formation, data-constrained selection, multi-round experimentation, and knowledge assessment" width="594" height="259" loading="lazy" decoding="async">
+      </a>
+      <figcaption>ICLR 2027</figcaption>
+    </figure>
+  </li>
 
   <li class="publication-item">
     <div class="publication-copy">
