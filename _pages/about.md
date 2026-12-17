@@ -292,6 +292,10 @@ redirect_from:
       <h3 class="publication-title"><a href="https://arxiv.org/abs/2611.26343">DeepQuest: From Knowledge Gaps to Scientific Discovery in Alzheimer's Disease</a></h3>
       <p class="publication-authors">Chunbo Jiang<sup>✝</sup>, <span style="color:#b02418; font-weight:bold;">Yifei Chen<sup>✝, *</sup></span>, Beining Wu, Fuyou Mao, Weihong Chen, Enyu Bao, Mingxuan Liu, Feiwei Qin<sup>*</sup>, Qiyuan Tian<sup>*</sup>.</p>
       <div class="publication-meta"><span class="publication-venue">ICLR 2027.</span></div>
+      <div class="publication-links">
+        <a class="publication-citations" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=QpOCKMwAAAAJ&amp;citation_for_view=QpOCKMwAAAAJ:GnPB-g6toBAC"><span class="show_paper_citations" data="QpOCKMwAAAAJ:GnPB-g6toBAC">Citations: 0</span></a>
+        <a class="publication-code" href="https://anonymous.4open.science/r/DeepQuest-3066/" title="DeepQuest code on Anonymous GitHub. Star count unavailable."><img src="{{ '/assets/badges/code-stars-deepquest.svg' | relative_url }}" alt="Code Stars unavailable — view DeepQuest code" width="114" height="20" loading="lazy"></a>
+      </div>
     </div>
     <figure class="publication-figure">
       <a href="{{ '/images/DeepQuest.png' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="View the full-size DeepQuest model diagram (opens in a new tab)">
