@@ -1,0 +1,84 @@
+<script>
+  // Run next to the footer so a returning reader sees the best known count immediately.
+  (function () {
+    const badge = document.querySelector(".profile-visitors");
+    const count = badge.querySelector(".profile-visitors__count");
+    const key = "mapmyvisitors:pageviews:" + {{ site.data.visitor_stats.project_id | jsonify }};
+    let total = {{ site.data.visitor_stats.total_pageviews | jsonify }};
+    let displayed;
+
+    function render() {
+      if (total === displayed) return;
+      count.textContent = total.toLocaleString("en-US");
+      displayed = total;
+    }
+
+    if (window.location.hostname.toLowerCase() !== {{ site.data.visitor_stats.hostname | jsonify }} ||
+        !/^https?:$/.test(window.location.protocol)) return render();
+
+    function restore() {
+      try {
+        const saved = JSON.parse(window.localStorage.getItem(key));
+        if (!saved || !Number.isSafeInteger(saved.total) || saved.total <= total ||
+            !Number.isSafeInteger(saved.at) || saved.at <= 0 || saved.at > Date.now()) return;
+        total = saved.total;
+        badge.title = "Total pageviews · Saved " + new Date(saved.at).toLocaleString() + " · Open visitor map";
+      } catch (_) { /* Storage can be unavailable or contain an invalid entry. */ }
+    }
+
+    function refreshSaved() {
+      restore();
+      render();
+    }
+    window.addEventListener("storage", event => {
+      if (event.key === key) refreshSaved();
+    });
+    window.addEventListener("pageshow", event => {
+      if (event.persisted) refreshSaved();
+    });
+
+    function watchWidget() {
+      const source = document.querySelector(".home-footer__visitor-source");
+      if (!source) {
+        if (document.readyState === "loading") {
+          document.addEventListener("readystatechange", watchWidget, { once: true });
+        }
+        return;
+      }
+      const options = { childList: true, characterData: true, subtree: true };
+      const observer = new MutationObserver(readTotal);
+      let lastLive = 0;
+      function readTotal() {
+        if (!source.isConnected) {
+          observer.disconnect();
+          return;
+        }
+        const label = source.querySelector(".mapmyvisitors-visitors");
+        if (!label) return;
+        const match = label.textContent.trim().match(/^(\d{1,3}(?:[,\s]\d{3})+|\d+)\s*Total\s+Pageviews$/i);
+        if (!match) return;
+        const live = Number(match[1].replace(/[,\s]/g, ""));
+        if (!Number.isSafeInteger(live) || live <= lastLive) return;
+        lastLive = live;
+        // Another tab may have stored a later result while this one was waiting.
+        restore();
+        if (live >= total) {
+          total = live;
+          badge.title = "Total pageviews since Dec 15, 2024 · MapMyVisitors · Open visitor map";
+          try {
+            window.localStorage.setItem(key, JSON.stringify({total, at: Date.now()}));
+          } catch (_) { /* A failed write must not hide a live count. */ }
+          observer.disconnect();
+          observer.observe(label, options);
+        }
+        render();
+      }
+      observer.observe(source, options);
+      readTotal();
+    }
+
+    restore();
+    watchWidget();
+    render();
+  })();
+</script>

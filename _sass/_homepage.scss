@@ -1405,7 +1405,7 @@ html {
   .profile-visitors__icon { flex-shrink: 0; color: #7890a2; }
   .profile-visitors__separator { color: #9aafbd; }
   .profile-visitors__count {
-    min-width: 5.5ch; // Reserve space for the map link and counts up to 99,999.
+    min-width: 5.5ch; // Reserve space for counts up to 99,999.
     color: #35516b;
     font-family: $homepage-number-font-family;
     font-weight: 700;
