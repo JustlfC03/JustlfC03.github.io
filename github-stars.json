@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "username": "JustlfC03",
-  "updated_at": "2026-12-21T06:47:58Z",
-  "total_stars": 682,
+  "updated_at": "2026-12-23T06:51:21Z",
+  "total_stars": 685,
   "owned_stars": 382,
-  "contributed_stars": 300,
+  "contributed_stars": 303,
   "owned_repositories": 20,
-  "contributed_repositories": 24,
+  "contributed_repositories": 25,
   "repositories": [
     {
       "id": 984869978,
@@ -286,6 +286,13 @@
       "full_name": "Wu-beining/HM-VNet",
       "url": "https://github.com/Wu-beining/HM-VNet",
       "stars": 9,
+      "relationship": "contributed"
+    },
+    {
+      "id": 1318264359,
+      "full_name": "Wu-beining/MKC-Loss",
+      "url": "https://github.com/Wu-beining/MKC-Loss",
+      "stars": 3,
       "relationship": "contributed"
     },
     {
