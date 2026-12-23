@@ -2,7 +2,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const stats = require('../_data/visitor_stats.json');
-const homepage = fs.readFileSync('assets/js/homepage.js', 'utf8');
+assert.doesNotMatch(fs.readFileSync('assets/js/homepage.js', 'utf8'), /mapmyvisitors/i,
+  'The visitor counter must work independently of the deferred homepage script');
 const head = fs.readFileSync('_includes/head.html', 'utf8');
 const preload = head.match(/{% if jekyll.environment == "production" %}\s*<script>([\s\S]*?)<\/script>/)[1]
   .replace(/{{ site\.data\.visitor_stats\.(\w+) \| jsonify }}/g, (_, key) => JSON.stringify(stats[key]));
@@ -19,8 +20,9 @@ function openPage({hostname = stats.hostname, protocol = 'https:', earlyText = '
   const badge = {getAttribute: key => attrs[key], querySelector: () => count};
   const hints = [];
   const scripts = [];
-  const label = {textContent: earlyText};
+  const label = {textContent: ''};
   const observers = new Map();
+  const listeners = new Map();
   let source;
   class MutationObserver {
     constructor(callback) { this.callback = callback; }
@@ -28,12 +30,18 @@ function openPage({hostname = stats.hostname, protocol = 'https:', earlyText = '
     disconnect() { observers.delete(this.target); }
   }
   const document = {
+    readyState: 'loading',
+    addEventListener(type, listener, options) {
+      assert.equal(options.once, true);
+      listeners.set(type, listener);
+    },
+    removeEventListener(type) { listeners.delete(type); },
     documentElement: {},
     head: {appendChild: link => hints.push(link)},
     body: null,
     querySelectorAll: () => [],
     querySelector: selector => ({
-      '.profile-visitors': badge, '.home-footer__visitor-source': source,
+      '.profile-visitors': document.readyState === 'loading' ? null : badge,
     })[selector],
     createElement: tag => tag === 'link' ? {} : ({
       setAttribute() {},
@@ -51,19 +59,26 @@ function openPage({hostname = stats.hostname, protocol = 'https:', earlyText = '
   observers.get(document.documentElement)?.();
   assert.ok(!observers.has(document.documentElement), 'Stop watching once the body exists');
   assert.equal(scripts.length, hints.length, 'Start the widget before the deferred homepage script');
-  if (earlyError) scripts[0].onerror();
-  assert.equal(count.textContent, fallback);
-  vm.runInContext(homepage, context);
-  if (!earlyText) assert.equal(count.textContent, fallback, 'Do not render an old count at startup');
-  return {count, hints, scripts, update(text) {
+  function update(text) {
     label.textContent = text;
     (observers.get(label) || observers.get(source))?.();
-  }};
+  }
+  if (earlyText) update(earlyText);
+  if (earlyError) {
+    scripts[0].onerror();
+    assert.equal(listeners.size + observers.size, 0);
+  }
+  assert.equal(count.textContent, fallback, 'No display before the footer exists');
+  document.readyState = 'interactive';
+  listeners.get('readystatechange')?.();
+  if (!earlyText) assert.equal(count.textContent, fallback, 'Do not render an old count at startup');
+  return {count, hints, scripts, update};
 }
 
 const first = openPage();
 assert.deepEqual(first.scripts.map(script => script.src), [stats.widget_url]);
-assert.deepEqual(first.hints, [{rel: 'preload', as: 'script', href: first.scripts[0].src}]);
+assert.deepEqual(first.hints, [{rel: 'preload', as: 'script', fetchPriority: 'high', href: first.scripts[0].src}]);
+assert.equal(first.scripts[0].fetchPriority, 'high');
 assert.equal(first.scripts[0].crossOrigin, first.hints[0].crossOrigin);
 assert.equal(first.scripts[0].async, true);
 assert.equal(first.scripts[0].id, 'mapmyvisitors');
@@ -89,6 +104,7 @@ reopened.update(`${total + 1}Total Pageviews`);
 assert.equal(reopened.count.textContent, (total + 1).toLocaleString('en-US'));
 const blocked = openPage();
 blocked.scripts[0].onerror();
+blocked.update(`${formatted} Total Pageviews`);
 assert.equal(blocked.count.textContent, fallback);
 for (const host of ['localhost', '127.0.0.1', 'preview.example.org', '']) {
   const preview = openPage({hostname: host, protocol: host ? 'https:' : 'file:'});

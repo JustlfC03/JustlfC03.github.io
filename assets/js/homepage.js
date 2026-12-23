@@ -124,35 +124,6 @@
     });
   }
 
-  // Keep the original MapMyVisitors project and its lifetime total.
-  var visitorBadge = document.querySelector(".profile-visitors");
-  var visitorSource = document.querySelector(".home-footer__visitor-source");
-  if (visitorBadge && visitorSource) {
-    var visitorCount = visitorBadge.querySelector(".profile-visitors__count");
-    var visitorTotal = Number(visitorBadge.getAttribute("data-min-pageviews"));
-    var visitorOptions = { childList: true, characterData: true, subtree: true };
-    var visitorObserver = new MutationObserver(updateVisitorCount);
-
-    function updateVisitorCount() {
-      var label = visitorSource.querySelector(".mapmyvisitors-visitors");
-      if (!label) return;
-      // Accept only the widget's lifetime total, never date-filtered visits.
-      var match = label.textContent.trim().match(/^(\d{1,3}(?:[,\s]\d{3})+|\d+)\s*Total\s+Pageviews$/i);
-      if (!match) return;
-      var total = Number(match[1].replace(/[,\s]/g, ""));
-      if (!Number.isSafeInteger(total) || total <= visitorTotal) return;
-      visitorTotal = total;
-      visitorCount.textContent = total.toLocaleString("en-US");
-      visitorBadge.title = "Total pageviews since Dec 15, 2024 · MapMyVisitors · Open visitor map";
-      visitorObserver.disconnect();
-      visitorObserver.observe(label, visitorOptions);
-    }
-
-    // The widget may have finished before this deferred script reached the footer.
-    visitorObserver.observe(visitorSource, visitorOptions);
-    updateVisitorCount();
-  }
-
   function setupNewsDisclosure() {
     var panel = document.querySelector(".news-panel");
     if (!panel) return;

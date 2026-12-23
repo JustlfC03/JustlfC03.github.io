@@ -4,7 +4,7 @@ const vm = require('node:vm');
 
 // Run the homepage's badge code without navigation or visitor tracking.
 const source = fs.readFileSync('assets/js/homepage.js', 'utf8');
-const badgeScript = source.slice(0, source.indexOf('  // Keep the original MapMyVisitors')) + '\n})();';
+const badgeScript = source.slice(0, source.indexOf('  function setupNewsDisclosure()')) + '\n})();';
 const snapshot = '2026-10-17T01:00:00Z';
 const updated = '2026-10-18T01:00:00Z';
 const validStars = {
