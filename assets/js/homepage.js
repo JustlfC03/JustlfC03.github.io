@@ -125,45 +125,32 @@
   }
 
   // Keep the original MapMyVisitors project and its lifetime total.
-  // Show the map link until a live total arrives. Previews never record visits.
   var visitorBadge = document.querySelector(".profile-visitors");
-  if (visitorBadge) {
+  var visitorSource = document.querySelector(".home-footer__visitor-source");
+  if (visitorBadge && visitorSource) {
     var visitorCount = visitorBadge.querySelector(".profile-visitors__count");
     var visitorTotal = Number(visitorBadge.getAttribute("data-min-pageviews"));
-    var hostname = window.location.hostname.toLowerCase();
-    var visitorHostname = visitorBadge.getAttribute("data-visitor-hostname");
-    if (/^https?:$/.test(window.location.protocol) && hostname === visitorHostname) {
-      var visitorSource = document.createElement("div");
-      visitorSource.className = "home-footer__visitor-source";
-      visitorSource.setAttribute("aria-hidden", "true");
-      visitorSource.setAttribute("inert", "");
-      document.body.appendChild(visitorSource);
+    var visitorOptions = { childList: true, characterData: true, subtree: true };
+    var visitorObserver = new MutationObserver(updateVisitorCount);
 
-      var visitorObserver = new MutationObserver(function () {
-        var label = visitorSource.querySelector(".mapmyvisitors-visitors");
-        if (!label) return;
-        // The detail page also has a date-filtered visits total. Accept only
-        // the official widget's explicitly labelled lifetime pageview count.
-        var match = label.textContent.trim().match(/^(\d{1,3}(?:[,\s]\d{3})+|\d+)\s*Total\s+Pageviews$/i);
-        if (!match) return;
-        var total = Number(match[1].replace(/[,\s]/g, ""));
-        // Ignore the old snapshot itself and any repeated or decreasing totals.
-        if (!Number.isSafeInteger(total) || total <= visitorTotal) return;
-        visitorTotal = total;
-        visitorCount.textContent = total.toLocaleString("en-US");
-        visitorBadge.title = "Total pageviews since Dec 15, 2024 · MapMyVisitors · Open visitor map";
-        // The initial map creates many SVG nodes; subsequently watch its count only.
-        visitorObserver.disconnect();
-        visitorObserver.observe(label, { childList: true, characterData: true, subtree: true });
-      });
-      visitorObserver.observe(visitorSource, { childList: true, characterData: true, subtree: true });
-      var visitorScript = document.createElement("script");
-      visitorScript.id = "mapmyvisitors";
-      visitorScript.src = visitorBadge.getAttribute("data-visitor-script");
-      visitorScript.async = true;
-      visitorScript.onerror = function () { visitorObserver.disconnect(); };
-      visitorSource.appendChild(visitorScript);
+    function updateVisitorCount() {
+      var label = visitorSource.querySelector(".mapmyvisitors-visitors");
+      if (!label) return;
+      // Accept only the widget's lifetime total, never date-filtered visits.
+      var match = label.textContent.trim().match(/^(\d{1,3}(?:[,\s]\d{3})+|\d+)\s*Total\s+Pageviews$/i);
+      if (!match) return;
+      var total = Number(match[1].replace(/[,\s]/g, ""));
+      if (!Number.isSafeInteger(total) || total <= visitorTotal) return;
+      visitorTotal = total;
+      visitorCount.textContent = total.toLocaleString("en-US");
+      visitorBadge.title = "Total pageviews since Dec 15, 2024 · MapMyVisitors · Open visitor map";
+      visitorObserver.disconnect();
+      visitorObserver.observe(label, visitorOptions);
     }
+
+    // The widget may have finished before this deferred script reached the footer.
+    visitorObserver.observe(visitorSource, visitorOptions);
+    updateVisitorCount();
   }
 
   function setupNewsDisclosure() {

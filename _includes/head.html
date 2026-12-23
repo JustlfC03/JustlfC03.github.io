@@ -12,7 +12,7 @@
 
 {% if jekyll.environment == "production" %}
 <script>
-  // Match the footer's classic script request without running the tracker here.
+  // Fetch in the head, then start the widget as soon as it has a body to render into.
   if (/^https?:$/.test(window.location.protocol) &&
       window.location.hostname.toLowerCase() === {{ site.data.visitor_stats.hostname | jsonify }}) {
     const preload = document.createElement("link");
@@ -20,6 +20,25 @@
     preload.as = "script";
     preload.href = {{ site.data.visitor_stats.widget_url | jsonify }};
     document.head.appendChild(preload);
+
+    // Observe only the root's direct children, without blocking the HTML parser.
+    const bodyReady = new MutationObserver(() => {
+      if (!document.body) return;
+      bodyReady.disconnect();
+      const source = document.createElement("div");
+      source.className = "home-footer__visitor-source";
+      source.setAttribute("aria-hidden", "true");
+      source.setAttribute("inert", "");
+      document.body.appendChild(source);
+
+      const widget = document.createElement("script");
+      widget.id = "mapmyvisitors";
+      widget.src = preload.href;
+      widget.async = true;
+      widget.onerror = () => source.remove();
+      source.appendChild(widget);
+    });
+    bodyReady.observe(document.documentElement, { childList: true });
   }
 </script>
 {% endif %}

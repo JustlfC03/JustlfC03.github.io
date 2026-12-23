@@ -11,52 +11,70 @@ const fallback = footer.match(/class="profile-visitors__count">([^<]*)</)[1];
 assert.doesNotMatch(fallback, /\d|\{\{/);
 assert.match(footer, /data-min-pageviews="{{ site.data.visitor_stats.total_pageviews }}"/);
 assert.match(footer, /href="{{ site.data.visitor_stats.source_url }}"/);
-assert.match(footer, /data-visitor-script="{{ site.data.visitor_stats.widget_url \| escape }}"/);
 
 // Run the homepage without contacting the tracker or recording a visit.
-function openPage(hostname = stats.hostname, protocol = 'https:') {
+function openPage({hostname = stats.hostname, protocol = 'https:', earlyText = '', earlyError = false} = {}) {
   const count = {textContent: fallback};
-  const attrs = {
-    'data-min-pageviews': String(stats.total_pageviews),
-    'data-visitor-hostname': stats.hostname,
-    'data-visitor-script': stats.widget_url,
-  };
+  const attrs = {'data-min-pageviews': String(stats.total_pageviews)};
   const badge = {getAttribute: key => attrs[key], querySelector: () => count};
   const hints = [];
   const scripts = [];
-  const label = {textContent: ''};
-  let notify;
+  const label = {textContent: earlyText};
+  const observers = new Map();
+  let source;
   class MutationObserver {
     constructor(callback) { this.callback = callback; }
-    observe() { notify = this.callback; }
-    disconnect() { notify = null; }
+    observe(target) { this.target = target; observers.set(target, this.callback); }
+    disconnect() { observers.delete(this.target); }
   }
   const document = {
+    documentElement: {},
     head: {appendChild: link => hints.push(link)},
-    body: {appendChild() {}},
+    body: null,
     querySelectorAll: () => [],
-    querySelector: selector => selector === '.profile-visitors' ? badge : null,
+    querySelector: selector => ({
+      '.profile-visitors': badge, '.home-footer__visitor-source': source,
+    })[selector],
     createElement: tag => tag === 'link' ? {} : ({
       setAttribute() {},
-      querySelector: selector => selector === '.mapmyvisitors-visitors' ? label : null,
+      remove() { source = null; },
+      querySelector: selector => selector === '.mapmyvisitors-visitors' && label.textContent ? label : null,
       appendChild: script => scripts.push(script),
     }),
   };
   const window = {location: {hostname, protocol}, addEventListener() {}};
-  vm.runInNewContext(preload, {window, document});
+  const context = vm.createContext({window, document, MutationObserver});
+  vm.runInContext(preload, context);
+  observers.get(document.documentElement)?.();
   assert.equal(scripts.length, 0, 'Preloading must not execute the tracker');
-  vm.runInNewContext(homepage, {window, document, MutationObserver});
-  assert.equal(count.textContent, fallback, 'Do not render an old count at startup');
-  return {count, hints, scripts, update(text) { label.textContent = text; notify?.(); }};
+  document.body = {appendChild(node) { source = node; }};
+  observers.get(document.documentElement)?.();
+  assert.ok(!observers.has(document.documentElement), 'Stop watching once the body exists');
+  assert.equal(scripts.length, hints.length, 'Start the widget before the deferred homepage script');
+  if (earlyError) scripts[0].onerror();
+  assert.equal(count.textContent, fallback);
+  vm.runInContext(homepage, context);
+  if (!earlyText) assert.equal(count.textContent, fallback, 'Do not render an old count at startup');
+  return {count, hints, scripts, update(text) {
+    label.textContent = text;
+    (observers.get(label) || observers.get(source))?.();
+  }};
 }
 
 const first = openPage();
 assert.deepEqual(first.scripts.map(script => script.src), [stats.widget_url]);
 assert.deepEqual(first.hints, [{rel: 'preload', as: 'script', href: first.scripts[0].src}]);
 assert.equal(first.scripts[0].crossOrigin, first.hints[0].crossOrigin);
+assert.equal(first.scripts[0].async, true);
+assert.equal(first.scripts[0].id, 'mapmyvisitors');
 const total = stats.total_pageviews + 125;
 const formatted = total.toLocaleString('en-US');
 const snapshot = stats.total_pageviews.toLocaleString('en-US');
+const early = openPage({earlyText: `${formatted} Total Pageviews`});
+assert.equal(early.count.textContent, formatted, 'Read a result already present before the footer');
+assert.equal(early.scripts.length, 1);
+assert.equal(openPage({earlyText: `${snapshot} Total Pageviews`}).count.textContent, fallback);
+assert.equal(openPage({earlyError: true}).count.textContent, fallback);
 for (const invalid of [`${snapshot} Total Pageviews`, `${total} Visits`, '1 Total Pageviews', '10,00,0 Total Pageviews', '']) {
   first.update(invalid);
   assert.equal(first.count.textContent, fallback);
@@ -73,8 +91,8 @@ const blocked = openPage();
 blocked.scripts[0].onerror();
 assert.equal(blocked.count.textContent, fallback);
 for (const host of ['localhost', '127.0.0.1', 'preview.example.org', '']) {
-  const preview = openPage(host, host ? 'https:' : 'file:');
+  const preview = openPage({hostname: host, protocol: host ? 'https:' : 'file:'});
   assert.equal(preview.hints.length, 0);
   assert.equal(preview.scripts.length, 0);
 }
-console.log('Visitor preload, initial display, reopening, validation, failure and preview checks passed.');
+console.log('Visitor preload, early startup, fast and slow responses, validation, failure and preview checks passed.');
