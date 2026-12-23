@@ -9,5 +9,5 @@
   "source_url": "https://mapmyvisitors.com/web/1bx54",
   "widget_url": "https://mapmyvisitors.com/map.js?cl=ffffff&w=500&t=tt&d=-9EoaDh9OBVmQUub32o-uoMNnM48k4bB5daRDoDCqPk",
   "metric": "total_pageviews",
-  "note": "Verified lifetime Total Pageviews from the original project, not the date-filtered visits total or a new counter. The original official widget continues tracking on the published hostname; previews and unavailable service retain this snapshot."
+  "note": "The verified lifetime Total Pageviews snapshot is only a lower bound for validation. Display the original widget's live total on the published hostname and keep the map link when unavailable."
 }

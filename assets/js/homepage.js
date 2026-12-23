@@ -125,12 +125,11 @@
   }
 
   // Keep the original MapMyVisitors project and its lifetime total.
-  // Local previews retain the verified snapshot without recording test visits.
+  // Show the map link until a live total arrives. Previews never record visits.
   var visitorBadge = document.querySelector(".profile-visitors");
   if (visitorBadge) {
     var visitorCount = visitorBadge.querySelector(".profile-visitors__count");
-    var visitorTotal = Number(visitorCount.textContent.replace(/,/g, "").trim());
-    visitorCount.textContent = visitorTotal.toLocaleString("en-US");
+    var visitorTotal = Number(visitorBadge.getAttribute("data-min-pageviews"));
     var hostname = window.location.hostname.toLowerCase();
     var visitorHostname = visitorBadge.getAttribute("data-visitor-hostname");
     if (/^https?:$/.test(window.location.protocol) && hostname === visitorHostname) {
@@ -145,7 +144,7 @@
         if (!label) return;
         // The detail page also has a date-filtered visits total. Accept only
         // the official widget's explicitly labelled lifetime pageview count.
-        var match = label.textContent.trim().match(/^([\d,\s]+)\s+Total\s+Pageviews$/i);
+        var match = label.textContent.trim().match(/^(\d{1,3}(?:[,\s]\d{3})+|\d+)\s*Total\s+Pageviews$/i);
         if (!match) return;
         var total = Number(match[1].replace(/[,\s]/g, ""));
         if (!Number.isSafeInteger(total) || total < visitorTotal) return;
