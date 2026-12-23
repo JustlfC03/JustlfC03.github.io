@@ -3,11 +3,15 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const stats = require('../_data/visitor_stats.json');
 const homepage = fs.readFileSync('assets/js/homepage.js', 'utf8');
+const head = fs.readFileSync('_includes/head.html', 'utf8');
+const preload = head.match(/{% if jekyll.environment == "production" %}\s*<script>([\s\S]*?)<\/script>/)[1]
+  .replace(/{{ site\.data\.visitor_stats\.(\w+) \| jsonify }}/g, (_, key) => JSON.stringify(stats[key]));
 const footer = fs.readFileSync('_includes/home-footer.html', 'utf8');
 const fallback = footer.match(/class="profile-visitors__count">([^<]*)</)[1];
 assert.doesNotMatch(fallback, /\d|\{\{/);
 assert.match(footer, /data-min-pageviews="{{ site.data.visitor_stats.total_pageviews }}"/);
 assert.match(footer, /href="{{ site.data.visitor_stats.source_url }}"/);
+assert.match(footer, /data-visitor-script="{{ site.data.visitor_stats.widget_url \| escape }}"/);
 
 // Run the homepage without contacting the tracker or recording a visit.
 function openPage(hostname = stats.hostname, protocol = 'https:') {
@@ -18,6 +22,7 @@ function openPage(hostname = stats.hostname, protocol = 'https:') {
     'data-visitor-script': stats.widget_url,
   };
   const badge = {getAttribute: key => attrs[key], querySelector: () => count};
+  const hints = [];
   const scripts = [];
   const label = {textContent: ''};
   let notify;
@@ -27,26 +32,32 @@ function openPage(hostname = stats.hostname, protocol = 'https:') {
     disconnect() { notify = null; }
   }
   const document = {
+    head: {appendChild: link => hints.push(link)},
     body: {appendChild() {}},
     querySelectorAll: () => [],
     querySelector: selector => selector === '.profile-visitors' ? badge : null,
-    createElement: () => ({
+    createElement: tag => tag === 'link' ? {} : ({
       setAttribute() {},
       querySelector: selector => selector === '.mapmyvisitors-visitors' ? label : null,
       appendChild: script => scripts.push(script),
     }),
   };
   const window = {location: {hostname, protocol}, addEventListener() {}};
+  vm.runInNewContext(preload, {window, document});
+  assert.equal(scripts.length, 0, 'Preloading must not execute the tracker');
   vm.runInNewContext(homepage, {window, document, MutationObserver});
   assert.equal(count.textContent, fallback, 'Do not render an old count at startup');
-  return {count, scripts, update(text) { label.textContent = text; notify?.(); }};
+  return {count, hints, scripts, update(text) { label.textContent = text; notify?.(); }};
 }
 
 const first = openPage();
 assert.deepEqual(first.scripts.map(script => script.src), [stats.widget_url]);
+assert.deepEqual(first.hints, [{rel: 'preload', as: 'script', href: first.scripts[0].src}]);
+assert.equal(first.scripts[0].crossOrigin, first.hints[0].crossOrigin);
 const total = stats.total_pageviews + 125;
 const formatted = total.toLocaleString('en-US');
-for (const invalid of [`${total} Visits`, '1 Total Pageviews', '10,00,0 Total Pageviews', '']) {
+const snapshot = stats.total_pageviews.toLocaleString('en-US');
+for (const invalid of [`${snapshot} Total Pageviews`, `${total} Visits`, '1 Total Pageviews', '10,00,0 Total Pageviews', '']) {
   first.update(invalid);
   assert.equal(first.count.textContent, fallback);
 }
@@ -62,6 +73,8 @@ const blocked = openPage();
 blocked.scripts[0].onerror();
 assert.equal(blocked.count.textContent, fallback);
 for (const host of ['localhost', '127.0.0.1', 'preview.example.org', '']) {
-  assert.equal(openPage(host, host ? 'https:' : 'file:').scripts.length, 0);
+  const preview = openPage(host, host ? 'https:' : 'file:');
+  assert.equal(preview.hints.length, 0);
+  assert.equal(preview.scripts.length, 0);
 }
-console.log('Visitor initial display, reopening, validation, failure and preview checks passed.');
+console.log('Visitor preload, initial display, reopening, validation, failure and preview checks passed.');

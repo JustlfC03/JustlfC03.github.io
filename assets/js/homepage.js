@@ -147,7 +147,8 @@
         var match = label.textContent.trim().match(/^(\d{1,3}(?:[,\s]\d{3})+|\d+)\s*Total\s+Pageviews$/i);
         if (!match) return;
         var total = Number(match[1].replace(/[,\s]/g, ""));
-        if (!Number.isSafeInteger(total) || total < visitorTotal) return;
+        // Ignore the old snapshot itself and any repeated or decreasing totals.
+        if (!Number.isSafeInteger(total) || total <= visitorTotal) return;
         visitorTotal = total;
         visitorCount.textContent = total.toLocaleString("en-US");
         visitorBadge.title = "Total pageviews since Dec 15, 2024 · MapMyVisitors · Open visitor map";

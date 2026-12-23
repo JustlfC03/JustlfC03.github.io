@@ -10,6 +10,20 @@
   document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
 </script>
 
+{% if jekyll.environment == "production" %}
+<script>
+  // Match the footer's classic script request without running the tracker here.
+  if (/^https?:$/.test(window.location.protocol) &&
+      window.location.hostname.toLowerCase() === {{ site.data.visitor_stats.hostname | jsonify }}) {
+    const preload = document.createElement("link");
+    preload.rel = "preload";
+    preload.as = "script";
+    preload.href = {{ site.data.visitor_stats.widget_url | jsonify }};
+    document.head.appendChild(preload);
+  }
+</script>
+{% endif %}
+
 <!-- For all browsers -->
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
