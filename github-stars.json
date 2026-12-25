@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "username": "JustlfC03",
-  "updated_at": "2026-12-23T06:51:21Z",
-  "total_stars": 685,
+  "updated_at": "2026-12-25T07:20:27Z",
+  "total_stars": 669,
   "owned_stars": 382,
-  "contributed_stars": 303,
+  "contributed_stars": 287,
   "owned_repositories": 20,
-  "contributed_repositories": 25,
+  "contributed_repositories": 24,
   "repositories": [
     {
       "id": 984869978,
@@ -48,13 +48,6 @@
       "full_name": "HovChen/MMLNB",
       "url": "https://github.com/HovChen/MMLNB",
       "stars": 24,
-      "relationship": "contributed"
-    },
-    {
-      "id": 922127472,
-      "full_name": "JSLiam94/CoPath",
-      "url": "https://github.com/JSLiam94/CoPath",
-      "stars": 16,
       "relationship": "contributed"
     },
     {
