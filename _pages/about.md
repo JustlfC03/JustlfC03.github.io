@@ -3,7 +3,7 @@ permalink: /
 title: ""
 excerpt: ""
 author_profile: false
-last_modified_at: "2026-12-17"
+last_modified_at: "2026-12-29"
 redirect_from: 
   - /about/
   - /about.html
@@ -42,6 +42,7 @@ redirect_from:
 
 <div class="news-panel" markdown="0">
 <ol class="news-list" id="news-items" aria-labelledby="news">
+  <li class="news-row"><div class="news-date"><time datetime="2026-12-29">2026.12.29</time>:</div><div class="news-body"><span class="news-celebration">🎉🎉</span> <span class="news-update">Our paper has been accepted by <a href="https://www.sciencedirect.com/journal/neural-networks">Neural Networks</a>!</span></div></li>
   <li class="news-row"><div class="news-date"><time datetime="2026-12-17">2026.12.17</time>:</div><div class="news-body"><span class="news-celebration">🎉🎉</span> <span class="news-update">Our paper has been accepted by <a href="https://iclr.cc/Conferences/2027">ICLR 2027</a>!</span></div></li>
   <li class="news-row"><div class="news-date"><time datetime="2026-12-10">2026.12.10</time>:</div><div class="news-body"><span class="news-celebration">🎉🎉</span> <span class="news-update">Our paper has been accepted by <a href="https://www.sciencedirect.com/journal/medical-image-analysis">Medical Image Analysis</a>!</span></div></li>
   <li class="news-row"><div class="news-date"><time datetime="2026-11-25">2026.11.25</time>:</div><div class="news-body"><span class="news-celebration">🎉🎉</span> <span class="news-update">Our paper has been accepted by <a href="https://www.nature.com/npjdigitalmed/">npj Digital Medicine</a>!</span></div></li>
@@ -106,6 +107,24 @@ redirect_from:
     <a class="publication-scholar" href="https://scholar.google.com/citations?user=QpOCKMwAAAAJ&amp;hl=zh-CN">Full list is available on Google Scholar <span aria-hidden="true">↗</span></a>
   </div>
   <ol class="publication-list" role="list">
+
+  <li class="publication-item publication-item--illustrated">
+    <div class="publication-copy">
+      <h3 class="publication-title"><a href="https://arxiv.org/abs/2512.21264">AnyAD: Anomaly Detection for Arbitrary Sequence Combinations in Incomplete MRI via Feature Alignment and Prototype Learning</a>.</h3>
+      <p class="publication-authors">Changwei Wu<sup>✝</sup>, <span style="color:#b02418; font-weight:bold;">Yifei Chen<sup>✝</sup></span>, Yuxin Du, Mingxuan Liu, Jinying Zong, Beining Wu, Feiwei Qin<sup>*</sup>, Yunkang Cao, Yaqi Wang, Huiyu Zhou, Qiyuan Tian<sup>*</sup>.</p>
+      <div class="publication-meta"><span class="publication-venue">Neural Networks 2026.</span></div>
+      <div class="publication-links">
+        <a class="publication-citations" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=QpOCKMwAAAAJ&amp;citation_for_view=QpOCKMwAAAAJ:M3ejUd6NZC8C"><span class="show_paper_citations" data="QpOCKMwAAAAJ:M3ejUd6NZC8C">Citations: 2</span></a>
+        <a class="publication-code" href="https://github.com/wuchangw/AnyAD"><img src="{{ '/assets/badges/code-stars-anyad.svg' | relative_url }}" data-badge-source="https://img.shields.io/github/stars/wuchangw/AnyAD?style=social&amp;label=Code+Stars" alt="Code Stars" height="20" loading="lazy"></a>
+      </div>
+    </div>
+    <figure class="publication-figure">
+      <a href="{{ '/images/AnyAD.png' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="View the full-size AnyAD model diagram (opens in a new tab)">
+        <img src="{{ '/images/AnyAD.png' | relative_url }}" alt="AnyAD framework for MRI anomaly detection with feature distribution alignment and prototype-guided reconstruction" width="1000" height="448" loading="lazy" decoding="async">
+      </a>
+      <figcaption>Neural Networks 2026</figcaption>
+    </figure>
+  </li>
 
   <li class="publication-item publication-item--illustrated">
     <div class="publication-copy">
