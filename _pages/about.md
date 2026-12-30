@@ -200,12 +200,6 @@ redirect_from:
     </div>
   </li>
 
-
-<!--
-- [PathLens: A Lightweight Multimodal Reasoner for In-Depth Pathology Insights](https://www.sciencedirect.com/science/article/pii/S0950705126009871). Zhu Zhu, Huangwei Chen, Zhenyu Yan, Donghao Zhang, Yueyi Wu, Yuqi Zhan, Weihao Cheng, Manli Zhao, Weizhong Gu, <span style="color:#b02418; font-weight:bold;">Yifei Chen</span>, Feiwei Qin<sup>*</sup>, Gang Yu<sup>*</sup>. **Knowledge-Based Systems 2026**.
--->
-
-
   <li class="publication-item publication-item--illustrated">
     <div class="publication-copy">
       <h3 class="publication-title"><a href="https://www.sciencedirect.com/science/article/pii/S1361841526001775">No Modality Left Behind: Adapting to Missing Modalities via Knowledge Distillation for Brain Tumor Segmentation</a></h3>
@@ -240,12 +234,6 @@ redirect_from:
     </div>
   </li>
 
-
-<!--
-- [MICCAI 2023 STS Challenge: A retrospective study of semi-supervised approaches for teeth segmentation](https://www.sciencedirect.com/science/article/pii/S0031320325007095). Yaqi Wang, Yifan Zhang, ..., <span style="color:#b02418; font-weight:bold;">Yifei Chen</span>, ... Jun Liu<sup>*</sup>, ..., Huiyu Zhou<sup>*</sup>, Qun Jin. **Pattern Recognition 2025**.
--->
-
-
   <li class="publication-item">
     <div class="publication-copy">
       <h3 class="publication-title"><a href="https://www.nature.com/articles/s41597-024-04306-9">A multi-modal dental dataset for semi-supervised deep learning image segmentation</a>.</h3>
@@ -253,12 +241,6 @@ redirect_from:
       <div class="publication-meta"><span class="publication-venue">Scientific Data 2025.</span></div>
     </div>
   </li>
-
-
-<!--
-- [LPUWF-LDM: Enhanced latent diffusion model for precise late-phase UWF-FA generation on limited dataset](https://www.sciencedirect.com/science/article/abs/pii/S0957417425000934). Zhaojie Fang, Xiao Yu, Guanyu Zhou, Ke Zhuang, <span style="color:#b02418; font-weight:bold;">Yifei Chen</span>, Ruiquan Ge<sup>*</sup>, Changmiao Wang<sup>*</sup>, Gangyong Jia, Qing Wu, Juan Ye, Maimaiti Nuliqiman, Peifang Xu, Ahmed Elazab. **Expert Systems with Applications 2025**.
--->
-
 
   <li class="publication-item publication-item--illustrated">
     <div class="publication-copy">
@@ -340,30 +322,6 @@ redirect_from:
     </div>
   </li>
 
-
-<!--
-- [FetAngle: Toward Generalizable Automated Fetal Brain Angle Biometry via Test-Time Adaptation](https://justlfc03.github.io/). Yitong Luo<sup>✝</sup>, Yijin Li<sup>✝</sup>, Mingxuan Liu<sup>✝</sup>, Yi Liao, Kasidit Anmahapong, Hongjia Yang, <span style="color:#b02418; font-weight:bold;">Yifei Chen</span>, Xiaotian Hu, Haibo Qu<sup>*</sup>, Qiyuan Tian<sup>*</sup>. **BMVC 2026**.
--->
-
-
-
-<!--
-- [ASTAR: Automated Induction of Standardized Radiology Reporting Templates from Large-Scale Clinical Free-Text Corpora](https://justlfc03.github.io/). Xinfeng Zhang<sup>✝</sup>, Mingxuan Liu<sup>✝</sup>, <span style="color:#b02418; font-weight:bold;">Yifei Chen</span>, Juncheng Zhu, Kasidit Anmahapong, Yiming Huang, Yuan Zhang, Hongjia Yang, Yi Liao, Gang Ning, Haibo Qu, Qiyuan Tian<sup>*</sup>. **MICCAI 2026**.
--->
-
-
-
-<!--
-- [Directed Ordinal Diffusion Regularization for Progression-Aware Diabetic Retinopathy Grading](https://justlfc03.github.io/). Huangwei Chen<sup>✝</sup>, Junhao Jia<sup>✝</sup>, Ruocheng Li, Cunyuan Yang, Wu Li, Xiaotao Pang, <span style="color:#b02418; font-weight:bold;">Yifei Chen</span>, Haishuai Wang<sup>*</sup>, Jiajun Bu, Lei Wu<sup>*</sup>. **MICCAI 2026**.
--->
-
-
-
-<!--
-- [FetalAgents: A Multi-Agent System for Fetal Ultrasound Image and Video Analysis](https://justlfc03.github.io/). Xiaotian Hu<sup>✝</sup>, Junwei Huang<sup>✝</sup>, Mingxuan Liu<sup>✝</sup>, Kasidit Anmahapong, <span style="color:#b02418; font-weight:bold;">Yifei Chen</span>, Yitong Luo, Yimin Huang, Xuguang Bai, Zihan Li, Yi Liao, Haibo Qu, Qiyuan Tian<sup>*</sup>. **MICCAI 2026**.
--->
-
-
   <li class="publication-item">
     <div class="publication-copy">
       <h3 class="publication-title"><a href="https://papers.miccai.org/miccai-2026-sat/PIPPI_005.html">R2AoP: Reliable and Robust Angle of Progression Estimation from Intrapartum Ultrasound</a>.</h3>
@@ -411,14 +369,6 @@ redirect_from:
       <h3 class="publication-title"><a href="https://ieeexplore.ieee.org/document/11356381">DR-TTA: Dynamic and Robust Test-Time Adaptation Under Low-Quality MRI Conditions for Brain Tumor Segmentation</a>.</h3>
       <p class="publication-authors">Yuanhan Wang<sup>✝</sup>, <span style="color:#b02418; font-weight:bold;">Yifei Chen<sup>✝</sup></span>, Shuo Jiang, Wenjing Yu, Mingxuan Liu, Beining Wu, Shenghao Zhu, Feiwei Qin<sup>*</sup>, Jin Fan, Changmiao Wang<sup>*</sup>.</p>
       <div class="publication-meta"><span class="publication-venue">BIBM 2025.</span><span class="publication-distinction">Oral</span></div>
-    </div>
-  </li>
-
-  <li class="publication-item">
-    <div class="publication-copy">
-      <h3 class="publication-title"><a href="https://link.springer.com/chapter/10.1007/978-3-032-05997-0_11">FetalExtract-LLM: Structured Information Extraction from Free-Text Fetal MRI Reports Based on Privacy-Ensuring Open-Weights Large Language Models</a>.</h3>
-      <p class="publication-authors">Mingxuan Liu<sup>✝</sup>, Yijin Li<sup>✝</sup>, Juncheng Zhu<sup>✝</sup>, Hongjia Yang, Yiming Huang, Haoxiang Li, <span style="color:#b02418; font-weight:bold;">Yifei Chen</span>, Xuguang Bai, Yi Liao, Haibo Qu, Qiyuan Tian<sup>*</sup>.</p>
-      <div class="publication-meta"><span class="publication-venue">MICCAI 2025 Workshop on Perinatal, Preterm and Paediatric Image Analysis.</span><span class="publication-distinction">Oral</span></div>
     </div>
   </li>
 
@@ -497,32 +447,6 @@ redirect_from:
       <div class="publication-meta"><span class="publication-venue">ISBI 2024.</span><span class="publication-distinction">Oral</span></div>
     </div>
   </li>
-
-
-<!--
-#### Selected CONFERENCE ABSTRACTS [Full list is available in Google Scholar]
-- [Modality-Agnostic PET Synthesis from Single-Modality Thick-Slice MRI via Structured MRI-PET Mapping](https://justlfc03.github.io/). <span style="color:#b02418; font-weight:bold;">Yifei Chen</span>, Guanyu Zhou, Yuanhan Wang, Mingxuan Liu, Xuguang Bai, Jialan Zheng, Bixiao Cui, Jie Lu, Qiyuan Tian<sup>*</sup>. **OHBM 2026**.
-
-- [Benchmarking Spatiotemporal Fetal Brain Atlas Construction](https://justlfc03.github.io/). Xiaotian Hu, Mingxuan Liu, Yijin Li, Hongjia Yang, Yinqi Hao, Haoxiang Li, <span style="color:#b02418; font-weight:bold;">Yifei Chen</span>, Zihan Li, Juncheng Zhu, Yi Liao, Gang Ning, Haibo Qu, Qiyuan Tian<sup>*</sup>. **OHBM 2026**.
-
-- [Towards Robustness Fetal Brain Developmer Monitoring and Universal Multi-Disease Diagnosis](https://justlfc03.github.io/). Yijin Li, Mingxuan Liu, Hongjia Yang, Yi Liao, Kasidit Anmahapong, Ziang Wang, Junchen Zhu, Xiaotian Hu, Yingqi Hao, <span style="color:#b02418; font-weight:bold;">Yifei Chen</span>, Haoxiang Li, Ziyu Li, Fenglin Jia, Haibo Qu, Qiyuan Tian<sup>*</sup>. **OHBM 2026**.
-
-- [Automated Induction of Standardized Reporting Templates from Fetal Brain MRI Free-Text Corpora](https://justlfc03.github.io/). Xinfeng Zhang, Mingxuan Liu, Hongjia Yang, <span style="color:#b02418; font-weight:bold;">Yifei Chen</span>, Juncheng Zhu, Xuguang Bai, Yiming Huang, Yingqi Hao, Zihan Li, Yi Liao, Gang Ning, Haibo Qu, Qiyuan Tian<sup>*</sup>. **OHBM 2026**.
-
-- (**Flash Presentation**) [AlignPET: Structure-Aligned MRI-to-PET Synthesis via Variational Autoregression Model for Ischemic Brain Lesions](https://justlfc03.github.io/). <span style="color:#b02418; font-weight:bold;">Yifei Chen</span>, Guanyu Zhou, Yuanhan Wang, Mingxuan Liu, Xuguang Bai, Jialan Zheng, Bixiao Cui, Jie Lu, Qiyuan Tian<sup>*</sup>. **ISMRM 2026**.
-
-- (**Oral**) [BioTTA: Maximizing Domain Generalization in Automatic Fetal Brain Biometry with Test-Time Adaptation](https://justlfc03.github.io/). Yijin Li, Mingxuan Liu, Hongjia Yang, Xiaotian Hu, Yi Liao, Kasidit Anmahapong, Ziang Wang, Junchen Zhu, Yingqi Hao, <span style="color:#b02418; font-weight:bold;">Yifei Chen</span>, Haoxiang Li, Ziyu Li, Fenglin Jia, Haibo Qu, Qiyuan Tian<sup>*</sup>. **ISMRM 2026**.
-
-- (**Oral**) [INSTA: Implicit Neural Spatio-Temporal Atlas from Thick-Slice Clinical Fetal Brain MRI](https://justlfc03.github.io/). Xiaotian Hu, Mingxuan Liu, Hongjia Yang, Yijin Li, Yingqi Hao, Haoxiang Li, <span style="color:#b02418; font-weight:bold;">Yifei Chen</span>, Zihan Li, Junchen Zhu, Yi Liao, Gang Ning, Haibo Qu, Qiyuan Tian<sup>*</sup>. **ISMRM 2026 Workshop on Unlocking the Potential of Prenatal MRI**.
-
-- [Quality-Label-Free Stack-Level Quality Control Improves Fetal Brain Slice-to-Volume Reconstruction](https://justlfc03.github.io/). Mingxuan Liu, Yingqi Hao, Yi Liao, Haoxiang Li, Junchen Zhu, Hongjia Yang, <span style="color:#b02418; font-weight:bold;">Yifei Chen</span>, Xuguang Bai, Haibo Qu, Qiyuan Tian<sup>*</sup>. **ISMRM 2026 Workshop on Unlocking the Potential of Prenatal MRI**.
-
-- [HUMMID: High-fidelity Ultra-fast Macrostructure and Microstructure Imaging Using Deep Learning](https://justlfc03.github.io/). Yuhang He, Jialan Zheng, Hongjia Yang, <span style="color:#b02418; font-weight:bold;">Yifei Chen</span>, Zihan Li, Mingxuan Liu, Qiuyuan Fan, Yi Liao, Haibo Qu, Qiyuan Tian, Jie Lu, Ziyu Li<sup>*</sup>. **RSNA 2025**.
-
-- [DiffKAN: Convolutional Kolmogorov-Arnold Networks for Improved Diffusion MRI Microstructural Modeling](https://justlfc03.github.io/). <span style="color:#b02418; font-weight:bold;">Yifei Chen</span>, Zihan Li, Yuanhan Wang, Ziyu Li, Jialan Zheng, Hongjia Yang, Mingxuan Liu, Qiyuan Tian<sup>*</sup>. **ISMRM 2025**.
-
-- [DiffKAN3D: Efficient and Accurate 3D Diffusion MRI Parameter Estimation for Real-Time Clinical Applications](https://justlfc03.github.io/). <span style="color:#b02418; font-weight:bold;">Yifei Chen</span>, Zihan Li, Shenghao Zhu, Ziyu Li, Jialan Zheng, Hongjia Yang, Mingxuan Liu, Qiyuan Tian<sup>*</sup>. **ISMRM 2025 Workshop on 40 Years of Diffusion**.
--->
   </ol>
 </section>
 </div>
