@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "username": "JustlfC03",
-  "updated_at": "2026-12-30T07:34:57Z",
-  "total_stars": 669,
+  "updated_at": "2027-01-01T07:50:28Z",
+  "total_stars": 634,
   "owned_stars": 382,
-  "contributed_stars": 287,
+  "contributed_stars": 252,
   "owned_repositories": 20,
-  "contributed_repositories": 24,
+  "contributed_repositories": 23,
   "repositories": [
     {
       "id": 984869978,
@@ -216,13 +216,6 @@
       "full_name": "MaoFuyou/MorVess",
       "url": "https://github.com/MaoFuyou/MorVess",
       "stars": 8,
-      "relationship": "contributed"
-    },
-    {
-      "id": 1026224765,
-      "full_name": "Quanato607/AdaMM",
-      "url": "https://github.com/Quanato607/AdaMM",
-      "stars": 35,
       "relationship": "contributed"
     },
     {
