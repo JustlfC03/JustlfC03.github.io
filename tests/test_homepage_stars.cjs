@@ -33,6 +33,7 @@ function image(attributes, src = 'snapshot.svg') {
 
 async function render({
   hostname = 'justlfc03.github.io', protocol = 'https:', stars = validStars, citations = validCitations,
+  scholarSnapshot,
   failure = false, status = true, decodeFailure = false, late = false, code = codeSvg, style = 'social',
 } = {}) {
   const gh = image({'data-profile-src': 'github-stars.json', 'data-github-user': 'JustlfC03', 'data-updated-at': snapshot}, starsFile);
@@ -51,7 +52,9 @@ async function render({
   }
   vm.runInNewContext(badgeScript, {
     document: {
-      currentScript: null,
+      currentScript: scholarSnapshot === undefined ? null : {
+        getAttribute: key => key === 'data-scholar-updated-at' ? scholarSnapshot : null,
+      },
       querySelectorAll: selector => ({'img[data-profile-src]': [gs, gh], 'img[data-badge-source]': [ordinary]})[selector],
     },
     window: {fetch, location: {hostname, protocol}}, fetch, Image,
@@ -115,6 +118,32 @@ function assertCodeTypography(badge, bold) {
   const unchanged = await render({stars, citations: {...validCitations, message}});
   assertCount(unchanged.gh, 'Stars', stars.total_stars.toLocaleString('en-US'));
   assertCount(unchanged.gs, 'Citations', message);
+
+  // The Scholar snapshot is newer than the valid Stars response. Each badge
+  // must check freshness against its own snapshot, even when counts decrease.
+  const scholarSnapshot = '2027-01-01T12:26:06Z';
+  const legacy = await render({scholarSnapshot: null});
+  assertCount(legacy.gs, 'Citations', '1400');
+  for (const citations of [
+    {...validCitations, updated_at: '2027-01-01T12:26:05Z', message: '9999'},
+    validCitations,
+    {...validCitations, updated_at: 'invalid'},
+  ]) {
+    const badges = await render({scholarSnapshot, citations});
+    assert.equal(badges.gs.src, citationsFile, 'Reject Scholar timestamp ' + citations.updated_at);
+    assertCount(badges.gs, 'Citations', message);
+    assertCount(badges.gh, 'Stars', '500');
+  }
+  for (const citations of [
+    {...validCitations, updated_at: scholarSnapshot},
+    {...validCitations, updated_at: '2027-01-01T12:26:07Z', message: '1'},
+  ]) {
+    const badges = await render({scholarSnapshot, citations});
+    assert.notEqual(badges.gs.src, citationsFile, 'Accept Scholar timestamp ' + citations.updated_at);
+    assertCount(badges.gs, 'Citations', citations.message);
+    assertCount(badges.gh, 'Stars', '500');
+  }
+
   const large = await render({
     stars: {...validStars, total_stars: 12000, owned_stars: 11870},
     citations: {...validCitations, message: '12345'},

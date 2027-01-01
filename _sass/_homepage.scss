@@ -459,11 +459,16 @@ html {
   .internship-description {
     max-width: 100%;
     padding-bottom: 2px;
-    overflow-x: auto;
-    white-space: nowrap;
     color: #52616e;
     font-size: 12.5px;
-    a { color: #315570; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: #c2d0dc; }
+    a {
+      display: inline-block;
+      max-width: 100%;
+      color: #315570;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      text-decoration-color: #c2d0dc;
+    }
     a:hover { color: var(--heading); text-decoration-color: currentColor; }
   }
   .internship-lab { color: #394d5d; }

@@ -3,6 +3,13 @@
   "use strict";
 
   var script = document.currentScript;
+  var scholarSnapshot = script && script.getAttribute("data-scholar-updated-at");
+
+  // A scheduled update may lag the checked-in counts. Compare dates, as counts can decrease.
+  function currentScholarData(timestamp) {
+    return !scholarSnapshot || (typeof timestamp === "string"
+      && Date.parse(timestamp) >= Date.parse(scholarSnapshot));
+  }
 
   // Keep Shields' artwork and live counts with a consistent badge typeface.
   // Local SVG snapshots remain visible if a remote update cannot be loaded.
@@ -99,7 +106,7 @@
           + data.contributed_stars.toLocaleString("en-US")
           + " contributed · Each repository counted once · Updated " + data.updated_at;
       } else {
-        if (data.label !== "citations" || typeof data.message !== "string"
+        if (!currentScholarData(data.updated_at) || data.label !== "citations" || typeof data.message !== "string"
           || !/^\d+$/.test(data.message) || !Number.isSafeInteger(Number(data.message))) return;
         count = data.message;
         next.alt = "Google Scholar citations: " + count;
@@ -394,11 +401,12 @@
     if (!response.ok) throw new Error("Citation data unavailable");
     return response.json();
   }).then(function (data) {
+    if (!data || !currentScholarData(data.updated)) return;
     document.querySelectorAll(".show_paper_citations").forEach(function (element) {
       var paper = data.publications && data.publications[element.getAttribute("data")];
-      if (!paper || paper.num_citations == null) return;
-      var count = Number(paper.num_citations);
-      if (Number.isInteger(count) && count >= 0) element.textContent = "Citations: " + count;
+      if (paper && Number.isSafeInteger(paper.num_citations) && paper.num_citations >= 0) {
+        element.textContent = "Citations: " + paper.num_citations;
+      }
     });
   }).catch(function () {
     // External citation data is optional; the Scholar links remain available.
