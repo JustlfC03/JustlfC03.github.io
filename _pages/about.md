@@ -111,7 +111,7 @@ redirect_from:
   <li class="publication-item publication-item--illustrated">
     <div class="publication-copy">
       <h3 class="publication-title"><a href="https://arxiv.org/abs/2512.21264">AnyAD: Anomaly Detection for Arbitrary Sequence Combinations in Incomplete MRI via Feature Alignment and Prototype Learning</a>.</h3>
-      <p class="publication-authors">Changwei Wu<sup>✝</sup>, <span style="color:#b02418; font-weight:bold;">Yifei Chen<sup>✝</sup></span>, Yuxin Du, Mingxuan Liu, Jinying Zong, Beining Wu, Feiwei Qin<sup>*</sup>, Yunkang Cao, Yaqi Wang, Huiyu Zhou, Qiyuan Tian<sup>*</sup>.</p>
+      <p class="publication-authors">Changwei Wu<sup>✝</sup>, <span style="color:#b02418; font-weight:bold;">Yifei Chen<sup>✝, *</sup></span>, Yuxin Du, Mingxuan Liu, Jinying Zong, Beining Wu, Feiwei Qin<sup>*</sup>, Yunkang Cao, Yaqi Wang, Huiyu Zhou, Qiyuan Tian<sup>*</sup>.</p>
       <div class="publication-meta"><span class="publication-venue">Neural Networks 2026.</span></div>
       <div class="publication-links">
         <a class="publication-citations" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=QpOCKMwAAAAJ&amp;citation_for_view=QpOCKMwAAAAJ:M3ejUd6NZC8C"><span class="show_paper_citations" data="QpOCKMwAAAAJ:M3ejUd6NZC8C">Citations: 2</span></a>
